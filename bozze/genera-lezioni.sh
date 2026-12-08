@@ -28,7 +28,12 @@ case "$sez" in
     slugs=(prevede addestramento memoria errori persona)
     etichette=("Prevede, non sa" "Da dove viene quello che sa" "Cosa ricorda e cosa no" "Perché sbaglia con sicurezza" "Non è una persona")
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero"; exit 1 ;;
+  privacy)
+    NOME="Privacy e sicurezza"
+    slugs=(non-incollare impostazioni azienda truffe app)
+    etichette=("Cosa non incollare mai" "Le impostazioni da guardare" "In azienda" "Truffe con l'IA" "App ed estensioni")
+    ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
