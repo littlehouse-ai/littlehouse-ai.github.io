@@ -110,7 +110,7 @@ I programmi citati nella sezione 09, con licenze, sistemi operativi e memoria ch
         <h3>Trascrizione: Whisper e Buzz</h3>
         <p><a href="https://github.com/openai/whisper">Whisper</a> è il modello di trascrizione di OpenAI: aperto (licenza
           MIT, codice e modelli), riconosce molte lingue, italiano compreso. Esiste in più dimensioni, e la memoria della
-          scheda video che chiede è un buon esempio della regola a spanne:</p>
+          scheda video che chiede cresce con la dimensione:</p>
         <div class="tabella-scorre">
           <table class="listino">
             <caption>Memoria della scheda video indicata dal progetto Whisper, per ogni dimensione.</caption>
@@ -127,6 +127,10 @@ I programmi citati nella sezione 09, con licenze, sistemi operativi e memoria ch
             </tbody>
           </table>
         </div>
+        <p>Sono i numeri del programma originale, che usa il modello non compresso: per questo sono molto più alti della
+          regola a spanne della lezione (mezzo gigabyte per miliardo di parametri). Le versioni ottimizzate chiedono molto
+          meno: con <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> il modello large sta in circa 4 GB di
+          memoria, e gira anche senza scheda video, solo più lento.</p>
         <p>Whisper da solo si usa da riga di comando. <a href="https://github.com/chidiwilliams/buzz">Buzz</a> gli mette
           intorno una finestra: trascrive e traduce l'audio sul computer, senza internet, anche dal microfono mentre
           parli. È gratuito e aperto
