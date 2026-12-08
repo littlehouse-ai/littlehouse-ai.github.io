@@ -1,0 +1,5 @@
+.env
+*.key
+service-account.json
+desktop.ini
+Thumbs.db
