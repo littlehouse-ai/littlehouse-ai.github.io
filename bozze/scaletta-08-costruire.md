@@ -1,58 +1,53 @@
-# Proposta: sezione 08 "L'IA sul tuo PC" e nuova sezione "Costruire con l'IA"
+# Scaletta: sezioni 08 "Costruire con l'IA" e 09 "L'IA sul tuo PC e nei programmi"
 
-Stato: **proposta da approvare** (2026-12-08). Nasce dalla richiesta di aggiungere alla sezione 08 le integrazioni
-dell'IA con altri programmi (Inkscape, Blender…) e un'infarinata su come usare l'IA per creare app e programmi.
+Deciso dall'Autore il 2026-12-08: **due sezioni separate, divise per difficoltà**. Nella 08 le cose più semplici,
+che bastano il browser e un po' di pazienza; nella 09 quelle più complesse, che chiedono un PC adatto o di dare
+all'IA accesso ai propri programmi. Il Glossario passa a 10.
 
-## La raccomandazione: due sezioni, non una
+Il filo (indicazione dell'Autore): prima gli **strumenti integrati già online** nei servizi di IA (progetti,
+artefatti e simili), che quasi tutti hanno già a disposizione; il passaggio agli **strumenti sul PC** è un gradino
+molto più in alto, che conviene solo per esigenze su misura, con i programmi adatti.
 
-- **08 L'IA sul tuo PC** resta sui modelli che girano in locale: perché (privacy, offline, nessun abbonamento), cosa
-  serve (scheda video, memoria), testo, immagini e voce in locale, limiti. Il tema è l'hardware e i dati.
-- **Nuova sezione "Costruire con l'IA"**: script, integrazioni con i programmi, piccole app, agenti. Il tema è far
-  fare all'IA cose che vanno oltre la chat.
+Regole del sito che valgono anche qui: nessun marchio di prodotti di IA fuori da "Strumenti" (Inkscape, Blender e i
+fogli di calcolo sono programmi d'esempio, stabili: si possono nominare). Le funzioni si descrivono con nomi generici
+("progetti", "artefatti" o "anteprima accanto alla chat"); come si chiamano nei singoli servizi lo dice "Strumenti".
+Esempi e conversazioni scritti a mano.
 
-Perché separarle: hanno prerequisiti diversi (per la 08 serve un PC adatto; per costruire basta il browser) e pubblici
-diversi. "Costruire" è anche il punto in cui l'IA dà di più, e merita lezioni con esercizi veri, non una pagina in
-fondo a un'altra sezione. Integrazioni con Inkscape e Blender: **non troppo avanzate**, se le dividiamo in due
-livelli (sotto, lezioni 2 e 5).
-
-Posizione: "Costruire con l'IA" come **09**; il Glossario passa a **10** e resta l'ultima voce. Basta una riga in
-`SEZIONI` di `aggiorna-menu.sh` e una scheda in home.
-
-Alternativa: una sola sezione 08 "Oltre la chat" con dentro tutto (locale + costruire), circa 8 lezioni. Più compatta
-nel menu, ma lunga e con due argomenti che c'entrano poco tra loro.
-
-## Scaletta di "Costruire con l'IA" (6 lezioni)
+## 08 Costruire con l'IA (cartella `costruire/`, livelli Medio e Avanzato)
 
 1. **Perché l'IA è brava a programmare** (Medio). Il codice è testo con regole rigide, e si prova subito: se è
    sbagliato, lo vedi. Cosa si può fare senza saper programmare, cosa no. Esempio: una formula che diventa una macro.
-2. **Script per i programmi che usi già** (Avanzato). L'IA scrive, tu incolli ed esegui. Esempi: rinominare 200
-   foto per data; in un programma di grafica vettoriale (Inkscape) un'estensione che ridimensiona tutte le forme; in un
-   programma 3D (Blender) cinquanta copie di un oggetto disposte in cerchio dalla console Python. Sempre su una copia
-   dei file.
-3. **Una piccola app in un file** (Avanzato). Una pagina HTML che si apre con il doppio clic, senza installare niente:
-   calcolatore delle ferie, divisione delle spese del viaggio, timer per le riunioni. Esempio guidato completo, dalla
-   richiesta al file funzionante. È la lezione che fa dire "l'ho fatto io".
-4. **Come si lavora con l'IA su un programma** (Avanzato). Piccoli passi; descrivere cosa deve fare, non come;
+2. **Senza installare niente: progetti e artefatti** (Medio). Gli strumenti già dentro i servizi online. I
+   *progetti*: uno spazio con i tuoi file e istruzioni fisse, per non rispiegare tutto a ogni conversazione. Gli
+   *artefatti*: l'anteprima accanto alla chat, dove l'IA costruisce e ti fa provare subito una pagina, un grafico, una
+   tabella interattiva, un piccolo gioco; si correggono parlando, e spesso si condividono con un link. Limiti: cosa
+   vede chi apre il link, i dati che carichi, il fatto che tutto vive dentro il servizio.
+3. **Una piccola app in un file** (Avanzato). Si parte dall'artefatto e si arriva a una pagina HTML scaricata, che si
+   apre con il doppio clic, senza installare niente e anche senza il servizio: calcolatore delle ferie, divisione delle
+   spese del viaggio, timer per le riunioni. Esempio guidato completo. È la lezione che fa dire "l'ho fatto io".
+4. **Script per i programmi che usi già** (Avanzato). L'IA scrive, tu incolli ed esegui. Esempi: rinominare 200
+   foto per data; in Inkscape un'estensione che ridimensiona tutte le forme; in Blender cinquanta copie di un oggetto
+   disposte in cerchio dalla console Python. Sempre su una copia dei file.
+5. **Come si lavora con l'IA su un programma** (Avanzato). Piccoli passi; descrivere cosa deve fare, non come;
    incollare il messaggio d'errore così com'è; tenere le versioni che funzionano; riepilogo e conversazione nuova tra
    una fase e l'altra (lega con "Correggere il tiro").
-5. **L'IA collegata ai programmi** (Esperto). Connettori e agenti: l'IA che apre Blender, disegna in Inkscape, legge e
-   scrive file sul PC da sola. Cosa vuol dire darle questi permessi, perché serve un backup, quando conviene e quando
-   no. Più dimostrazione che esercizio; i nomi dei servizi stanno nella pagina "Strumenti".
 6. **Limiti e sicurezza** (Medio). Mai eseguire su dati importanti uno script che non hai provato su una copia; niente
    password e chiavi nel codice; chi mantiene un programma quando cambia qualcosa; quando serve un programmatore vero.
 
-Regole del sito che valgono anche qui: nessun marchio di prodotti di IA fuori da "Strumenti" (Inkscape, Blender, i
-fogli di calcolo sono programmi d'esempio, stabili: si possono nominare); esempi e conversazioni scritti a mano.
+## 09 Per i più curiosi: l'IA sul tuo PC e nei tuoi programmi (cartella `sul-tuo-pc/`, livello Esperto)
 
-## Scaletta di "L'IA sul tuo PC" (5 lezioni, livello Avanzato/Esperto)
+1. **Il salto: dagli strumenti online al PC**. Cosa cambia rispetto a progetti e artefatti: l'IA lavora sui tuoi
+   file e con i tuoi programmi. Quando conviene (esigenze su misura, file locali, programmi specifici, lavori
+   ripetuti) e quando no; cosa costa: installazione, configurazione, responsabilità su quello che l'IA fa.
+2. **L'IA collegata ai programmi**: connettori e agenti, l'IA che apre Blender, disegna in Inkscape, legge e scrive
+   file sul PC da sola. Più dimostrazione che esercizio; i nomi dei servizi stanno nella pagina "Strumenti".
+3. **Perché un'IA in locale**: modelli che girano sul tuo computer. Dati che non escono, offline, niente
+   abbonamento. E cosa si perde rispetto ai servizi online.
+4. **Cosa serve**: scheda video e memoria, spiegate senza sigle; come capire se il proprio PC basta.
+5. **Testo, immagini e voce in locale**: un'IA che risponde senza internet, e i generatori di immagini e voci.
+6. **Permessi, sicurezza e aggiornamenti**: cosa vuol dire dare all'IA accesso al computer, backup prima di tutto,
+   modelli e componenti scaricati solo da fonti affidabili.
 
-1. Perché in locale: dati che non escono, offline, niente abbonamento. E cosa si perde.
-2. Cosa serve: scheda video e memoria, spiegate senza sigle; come capire se il proprio PC basta.
-3. Testo in locale: un'IA che risponde senza internet.
-4. Immagini e voce in locale.
-5. Limiti, aggiornamenti e sicurezza (modelli scaricati da fonti affidabili).
+## Da decidere
 
-## Da decidere con l'Autore
-
-- Due sezioni (raccomandato) o una sola "Oltre la chat"?
-- Quale delle due fare prima? Suggerimento: "Costruire con l'IA", che non richiede hardware e interessa di più.
+- Quale fare prima. Suggerimento: la 08, che non richiede hardware e interessa a più persone.

@@ -19,8 +19,9 @@ SEZIONI=(
   "privacy|05|Privacy e sicurezza"
   "strumenti|06|Gli strumenti"
   "immagini|07|Immagini, voce, video"
-  "sul-tuo-pc|08|L'IA sul tuo PC"
-  "glossario|09|Glossario"
+  "costruire|08|Costruire con l'IA"
+  "sul-tuo-pc|09|L'IA sul tuo PC e nei programmi"
+  "glossario|10|Glossario"
 )
 
 # $1 prefisso dei link ("" nella home, "../" nelle sezioni), $2 sezione corrente ("" nella home),
