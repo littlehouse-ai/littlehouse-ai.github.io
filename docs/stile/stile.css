@@ -756,6 +756,17 @@ mark.aggiunto {
 .osservazioni li.si::before { content: "✓"; color: var(--prova-bordo); }
 .osservazioni li.forse::before { content: "!"; color: var(--attenzione-bordo); left: .35rem; }
 
+/* ---------- Listini e tabelle di confronto (sezione "Gli strumenti") ---------- */
+
+.tabella-scorre { overflow-x: auto; margin: 1rem 0 1.4rem; border: 1px solid var(--linea); border-radius: var(--raggio); background: var(--superficie); }
+.listino { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .95rem; }
+.listino caption { text-align: left; padding: .7rem .9rem 0; font-size: .85rem; color: var(--tenue); }
+.listino th, .listino td { text-align: left; padding: .55rem .9rem; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.listino thead th { font-size: .8rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; color: var(--tenue); }
+.listino tbody th { font-weight: 700; }
+.listino tr:last-child td, .listino tr:last-child th { border-bottom: 0; }
+.aggiornato { display: inline-block; font-weight: 700; }
+
 /* ---------- Ingredienti, varianti, esercizi ---------- */
 
 .ricetta {

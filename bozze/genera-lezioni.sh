@@ -12,6 +12,7 @@
 # questo script richiama alla fine su tutte le pagine del sito: le sezioni stanno elencate lì.
 set -e
 sez="$1"
+PAROLA="Lezione"   # "Scheda" per le sezioni di consultazione
 case "$sez" in
   al-lavoro)
     NOME="L'IA al lavoro"
@@ -48,7 +49,15 @@ case "$sez" in
     slugs=(salto agenti perche-locale cosa-serve testo-immagini-voce permessi)
     etichette=("Il salto dal browser al PC" "L'IA collegata ai programmi" "Perché un'IA in locale" "Cosa serve: scheda video e memoria" "Testo, immagini e voce in locale" "Permessi, sicurezza e aggiornamenti")
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|costruire|sul-tuo-pc"; exit 1 ;;
+  strumenti)
+    NOME="Gli strumenti"
+    slugs=(chat funzioni sul-pc)
+    etichette=("Le chat più usate" "Le funzioni e i loro nomi" "Agenti e IA sul PC")
+    # Schede di consultazione, non lezioni: paragrafi della barra laterale presi dal testo
+    PARAGRAFI_DAL_TESTO=1
+    PAROLA="Scheda"
+    ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|costruire|sul-tuo-pc|strumenti"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -127,6 +136,18 @@ echo '          <ol class="lezioni">'
 for j in "${!slugs[@]}"; do
   if [ "$j" -eq "$i" ]; then
     printf '            <li data-lezione="%s/%s">\n              <a href="%s.html" aria-current="page">%s</a>\n' "$sez" "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
+    if [ "$PARAGRAFI_DAL_TESTO" = 1 ]; then
+      # Schede con paragrafi propri: l'elenco nasce dalle <section id="…"> del frammento e dal loro <h2>
+      echo '              <ol class="paragrafi">'
+      tail -n +6 "$f" | awk '
+        /<section[^>]*id="/ { match($0, /id="[^"]+"/); id = substr($0, RSTART + 4, RLENGTH - 5)
+          if (id == "in-breve") { print "                <li><a href=\"#in-breve\">In breve</a></li>"; id = "" }
+          next }
+        id != "" && /<h2>/ { t = $0; sub(/.*<h2>/, "", t); sub(/<\/h2>.*/, "", t)
+          print "                <li><a href=\"#" id "\">" t "</a></li>"; id = "" }'
+      echo '              </ol>'
+      echo '            </li>'
+    else
     cat <<'EOF'
               <ol class="paragrafi">
                 <li><a href="#in-breve">In breve</a></li>
@@ -139,6 +160,7 @@ for j in "${!slugs[@]}"; do
               </ol>
             </li>
 EOF
+    fi
   else
     printf '            <li data-lezione="%s/%s"><a href="%s.html">%s</a></li>\n' "$sez" "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
   fi
@@ -155,12 +177,12 @@ tail -n +6 "$f"
 echo
 echo '      <nav class="avanti" aria-label="Lezioni vicine">'
 if [ "$i" -gt 0 ]; then
-  printf '        <a href="%s.html">← Lezione %d: %s</a>\n' "${slugs[$((i-1))]}" "$i" "${etichette[$((i-1))]}"
+  printf '        <a href="%s.html">← %s %d: %s</a>\n' "${slugs[$((i-1))]}" "$PAROLA" "$i" "${etichette[$((i-1))]}"
 else
-  echo '        <a href="index.html">← Tutte le lezioni della sezione</a>'
+  if [ "$PAROLA" = Scheda ]; then echo '        <a href="index.html">← Tutte le schede della sezione</a>'; else echo '        <a href="index.html">← Tutte le lezioni della sezione</a>'; fi
 fi
 if [ "$i" -lt $((n-1)) ]; then
-  printf '        <a href="%s.html">Lezione %d: %s →</a>\n' "${slugs[$((i+1))]}" "$((i+2))" "${etichette[$((i+1))]}"
+  printf '        <a href="%s.html">%s %d: %s →</a>\n' "${slugs[$((i+1))]}" "$PAROLA" "$((i+2))" "${etichette[$((i+1))]}"
 else
   echo '        <a href="index.html">Fine della sezione: torna all'"'"'indice →</a>'
 fi
