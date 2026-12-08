@@ -794,6 +794,12 @@ mark.aggiunto {
 .termine dd p { margin: 0 0 .4rem; }
 .termine .dove { margin: 0; font-size: .93rem; color: var(--tenue); }
 .lettera[hidden], .termine[hidden] { display: none; }
+/* nelle lezioni: la prima volta che compare una parola tecnica (lo mette pagina.js) */
+a.parola {
+  color: inherit; text-decoration-line: underline; text-decoration-style: dotted;
+  text-decoration-color: var(--accento); text-decoration-thickness: .12em; text-underline-offset: .24em;
+}
+a.parola:hover { color: var(--accento); text-decoration-style: solid; }
 
 /* ---------- Ingredienti, varianti, esercizi ---------- */
 

@@ -275,3 +275,102 @@ document.querySelectorAll('.domanda').forEach(function (domanda) {
     if (vuoto) vuoto.hidden = trovate > 0;
   });
 })();
+
+// ---------- Lezioni: la prima volta che compare una parola tecnica, link al glossario ----------
+// [voce del glossario, forme da cercare, maiuscole esatte, solo in queste sezioni]
+// Solo parole tecniche: niente parole comuni (richiesta, modello, codice, progetto, versione…).
+// Le forme più lunghe vengono prima, così "memoria della scheda video" vince su "scheda video".
+(function () {
+  var lista = document.querySelector('.checklist[data-lezione]');
+  var testo = document.querySelector('main.lezione article');
+  if (!lista || !testo || !document.createTreeWalker) return;
+  var sezione = (lista.getAttribute('data-lezione') || '').split('/')[0];
+  var PAROLE = [
+    ['memoria-scheda-video', 'memoria della scheda video'],
+    ['finestra-contesto', 'finestr[ae] di contesto'],
+    ['istruzioni-nascoste', 'istruzioni nascoste'],
+    ['prompt-injection', 'prompt injection'],
+    ['modello-linguistico', 'modell[oi] linguistic[oi]'],
+    ['modello-locale', 'modell[oi] local[ei]'],
+    ['ia-generativa', 'IA generativ[ae]'],
+    ['chat-temporanea', 'chat temporane[ae]'],
+    ['chiave-accesso', "chiav[ei] d'accesso|chiav[ei] di accesso|API key"],
+    ['clonazione-voce', 'clonazione della voce'],
+    ['condizioni-uso', "condizioni d'uso"],
+    ['credenziali', 'credenziali di contenuto'],
+    ['data-limite', 'data limite'],
+    ['diritto-autore', "diritto d'autore"],
+    ['filigrana', 'filigran[ae] invisibil[ei]'],
+    ['generatore-immagini', 'generator[ei] di immagini'],
+    ['istruzioni-fisse', 'istruzioni fisse'],
+    ['lettura-laterale', 'lettura laterale'],
+    ['memoria-unificata', 'memoria unificata'],
+    ['parola-ordine', "parol[ae] d'ordine"],
+    ['passaggio-consegne', 'passaggio di consegne'],
+    ['prova-a-vuoto', 'prov[ae] a vuoto'],
+    ['punto-percentuale', 'punt[oi] percentual[ei]'],
+    ['ricerca-approfondita', 'ricerca approfondita'],
+    ['ricerca-immagine', 'ricerca per immagine'],
+    ['ricerca-web', 'ricerca sul web'],
+    ['scala-fonti', 'scala delle fonti'],
+    ['scheda-video', 'sched[ae] video'],
+    ['sintesi-vocale', 'sintesi vocale'],
+    ['sottotitoli', 'sottotitoli automatici'],
+    ['stima-spanne', 'stim[ae] a spanne'],
+    ['verifica-due-passaggi', 'verifica in due passaggi'],
+    ['versione-compressa', 'version[ei] compress[ae]'],
+    ['vram', 'VRAM', 1],
+    ['gpu', 'GPU', 1],
+    ['c2pa', 'C2PA', 1],
+    ['html', 'HTML', 1],
+    ['llm', 'LLM', 1],
+    ['addestramento', 'addestramento'],
+    ['agente', 'agent[ei]', 0, ['sul-tuo-pc', 'strumenti']],
+    ['allucinazione', 'allucinazion[ei]'],
+    ['artefatto', 'artefatt[oi]'],
+    ['avatar', 'avatar'],
+    ['backup', 'backup'],
+    ['chatbot', 'chatbot'],
+    ['compiacenza', 'compiacenza'],
+    ['connettore', 'connettor[ei]'],
+    ['console', 'console'],
+    ['deepfake', 'deepfake'],
+    ['dettatura', 'dettatura'],
+    ['estensione', 'estension[ei]', 0, ['privacy', 'sul-tuo-pc', 'strumenti']],
+    ['macro', 'macro'],
+    ['marchio', 'marchio|marchi'],
+    ['parametri', 'parametri', 0, ['sul-tuo-pc', 'strumenti']],
+    ['prompt', 'prompt'],
+    ['ricettario', 'ricettario'],
+    ['rilevatore', 'rilevator[ei]'],
+    ['segnaposto', 'segnaposto', 0, ['al-lavoro', 'come-chiedere', 'cos-e-davvero', 'verificare', 'privacy', 'immagini', 'strumenti']], // nella 08 e nella 09 sono i cartellini a tavola
+    ['seme', 'seme', 0, ['sul-tuo-pc', 'immagini']],
+    ['script', 'script'],
+    ['token', 'token'],
+    ['trascrizione', 'trascrizion[ei]']
+  ];
+  // dove non si mette il link: titoli, chat d'esempio, richieste da copiare, quiz, note
+  var FUORI = 'a, pre, code, button, label, summary, h1, h2, h3, h4, figcaption, .chat, .anteprima, ' +
+    '.quiz, .occhiello, .meta, .nota, .avanti, .richiesta, .formula, .segnaposto';
+  var lettera = 'A-Za-z0-9_' + String.fromCharCode(192) + '-' + String.fromCharCode(255);
+  PAROLE.forEach(function (p) {
+    if (p[3] && p[3].indexOf(sezione) < 0) return;
+    var re = new RegExp('(^|[^' + lettera + '])(' + p[1] + ')(?![' + lettera + '])', p[2] ? '' : 'i');
+    var giro = document.createTreeWalker(testo, NodeFilter.SHOW_TEXT, null, false);
+    var n, m;
+    while ((n = giro.nextNode())) {
+      if (!n.parentElement || n.parentElement.closest(FUORI)) continue;
+      m = re.exec(n.nodeValue);
+      if (!m) continue;
+      var parola = n.splitText(m.index + m[1].length);
+      parola.splitText(m[2].length);
+      var a = document.createElement('a');
+      a.className = 'parola';
+      a.href = '../glossario/index.html#' + p[0];
+      a.title = 'Vai alla voce del glossario';
+      parola.parentNode.replaceChild(a, parola);
+      a.appendChild(parola);
+      break;
+    }
+  });
+})();
