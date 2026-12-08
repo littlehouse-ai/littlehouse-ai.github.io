@@ -15,7 +15,7 @@ La prima risposta è una bozza. Con tre parole, tieni, cambia e non toccare, la 
           <ul>
             <li>"Non mi piace, rifallo" butta via anche le parti buone. Di' cosa <strong>tenere</strong>, cosa <strong>cambiare</strong>, cosa <strong>non toccare</strong>.</li>
             <li>Quando non sai cosa vuoi, chiedi <strong>tre alternative</strong> e scegli: è più facile che descrivere.</li>
-            <li>Se la conversazione si ingarbuglia, fatti fare un <strong>riassunto</strong> e ricomincia da lì in una conversazione nuova.</li>
+            <li>Argomento nuovo, <strong>conversazione nuova</strong>. Se una conversazione lunga si ingarbuglia, fatti fare un <strong>riassunto</strong> e ricomincia da lì.</li>
           </ul>
         </div>
       </section>
@@ -105,7 +105,7 @@ La prima risposta è una bozza. Con tre parole, tieni, cambia e non toccare, la 
           <li><strong>Cambia</strong><span>Cosa non va, e se puoi come lo vuoi: "meno solenne, più ironico".</span></li>
           <li><strong>Non toccare</strong><span>I vincoli da rispettare: "la lunghezza resta questa".</span></li>
           <li><strong>Alternative</strong><span>Quando non sai cosa vuoi: "dammene tre diverse", poi scegli o mescola.</span></li>
-          <li><strong>Ricomincia</strong><span>Quando la conversazione si è ingarbugliata: riassunto e conversazione nuova.</span></li>
+          <li><strong>Ricomincia</strong><span>Quando la conversazione si è ingarbugliata, o alla fine di una fase di lavoro: riassunto e conversazione nuova.</span></li>
         </ol>
 
         <p><strong>Quando ricominciare.</strong> Dopo molti scambi, l'IA può perdere il filo: rimette una frase che avevi
@@ -113,6 +113,27 @@ La prima risposta è una bozza. Con tre parole, tieni, cambia e non toccare, la 
           in un unico messaggio tutto quello che avete deciso, controlla il riassunto e incollalo in una conversazione nuova.
           È un <strong>passaggio di consegne</strong>, come quello che faresti a un collega che prende il tuo posto: lo trovi
           pronto da copiare qui sotto.</p>
+        <p><strong>Ripartire puliti, anche prima dei problemi.</strong> Nei lavori lunghi, come un brainstorming, un
+          progetto o un documento complesso, la conversazione si riempie di prove, versioni scartate e discussioni. Servivano
+          per arrivare alla decisione; dopo, sono solo rumore. L'IA però continua a rileggerle a ogni risposta: può
+          riproporre un'idea già scartata, o mescolare la versione buona con una vecchia. E in molti servizi i limiti d'uso si
+          contano in <strong>token</strong>, cioè in pezzi di parola: una conversazione lunga li consuma più in fretta, perché ogni risposta si porta
+          dietro tutto quello che c'è prima. Alla fine di ogni fase (le idee sono scelte, la scaletta è decisa) chiedi il
+          riepilogo delle sole decisioni e riparti da lì in una conversazione nuova: più coerente, più precisa, più
+          leggera.</p>
+        <p><strong>Una conversazione per argomento.</strong> È comodo tenere aperta sempre la stessa chat e farci tutto:
+          l'email del mattino, la ricetta per la sera, il dubbio sul contratto d'affitto. Ma prima di ogni risposta l'IA
+          rilegge tutta la conversazione, e le cose di prima si mescolano con quelle nuove: il tono formale dell'email finisce
+          nella ricetta, un dettaglio del contratto rispunta dove non c'entra. In più occupano spazio, e lo spazio ha un
+          limite: la <strong>finestra di contesto</strong>, che vedi nella lezione
+          <a href="../cos-e-davvero/memoria.html">Cosa ricorda e cosa no</a>. La regola è semplice: <strong>argomento
+          nuovo, conversazione nuova</strong>. Per un lavoro complesso, come un progetto o un documento lungo, una
+          conversazione dedicata solo a quello, con un passaggio di consegne quando si allunga.</p>
+        <p><strong>Nelle versioni gratuite il limite arriva prima.</strong> Di solito hanno una finestra di contesto più
+          piccola e un numero di messaggi limitato; a volte, superata una soglia, passano a un modello più semplice. Non
+          sempre lo dicono: te ne accorgi perché l'IA dimentica le istruzioni date all'inizio, o perché le risposte peggiorano
+          all'improvviso. Con una versione gratuita funzionano meglio conversazioni brevi e mirate, e i documenti lunghi
+          conviene darli a pezzi, un capitolo alla volta.</p>
       </section>
 
       <section class="uso" id="varianti">
@@ -139,8 +160,8 @@ Non toccare: <span class="segnaposto">[lunghezza, tono, una frase precisa…]</s
 
         <div class="variante">
           <h3>Il passaggio di consegne</h3>
-          <p>Per una conversazione lunga che ha cominciato a confondersi: il riassunto diventa il primo messaggio di quella nuova.</p>
-          <pre class="richiesta">Riassumi in un unico messaggio quello che abbiamo deciso finora, in modo che io possa incollarlo in una conversazione nuova e ripartire da lì: l'obiettivo, il contesto, i vincoli, cosa va bene, cosa abbiamo scartato e perché. Alla fine metti l'ultima versione completa del testo.</pre>
+          <p>Per una conversazione lunga che ha cominciato a confondersi, o alla fine di una fase di lavoro, come un brainstorming: il riassunto diventa il primo messaggio di quella nuova.</p>
+          <pre class="richiesta">Riassumi in un unico messaggio quello che abbiamo deciso finora, in modo che io possa incollarlo in una conversazione nuova e ripartire da lì: l'obiettivo, il contesto, i vincoli, cosa va bene, e cosa abbiamo scartato, con il motivo in una riga, così non torna fuori. Lascia fuori le prove e le discussioni. Alla fine metti l'ultima versione completa del testo.</pre>
           <button class="copia" type="button">Copia la richiesta</button>
         </div>
       </section>
@@ -243,7 +264,7 @@ Non toccare: <span class="segnaposto">[lunghezza, tono, una frase precisa…]</s
           <li><label><input type="checkbox"><span>Sai perché "rifallo" funziona peggio di una correzione precisa.</span></label></li>
           <li><label><input type="checkbox"><span>Usi tieni, cambia, non toccare per migliorare una bozza.</span></label></li>
           <li><label><input type="checkbox"><span>Quando non sai cosa vuoi, chiedi alternative e scegli.</span></label></li>
-          <li><label><input type="checkbox"><span>Riconosci quando una conversazione si è ingarbugliata e sai fare il passaggio di consegne.</span></label></li>
+          <li><label><input type="checkbox"><span>Apri una conversazione nuova per ogni argomento, e sai fare il passaggio di consegne quando una si ingarbuglia.</span></label></li>
           <li><label><input type="checkbox"><span>Togli i dettagli inventati e rileggi tutta la versione finale.</span></label></li>
         </ul>
         <p class="nota esito-checklist"><span class="conteggio"></span>
