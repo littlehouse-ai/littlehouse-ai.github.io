@@ -1,13 +1,52 @@
 #!/bin/bash
-# Uso una tantum: monta le lezioni di "L'IA al lavoro" da frammenti (righe 1-4 metadati, riga 5 "---", poi il
-# contenuto dell'articolo) dentro la cornice comune. Le pagine prodotte sono HTML statico normale.
+# Monta le lezioni di una sezione da frammenti dentro la cornice comune. Le pagine prodotte sono HTML statico normale.
+#
+#   bash bozze/genera-lezioni.sh come-chiedere
+#
+# Frammenti: bozze/<sezione>/<lezione>.html — righe 1-4 metadati (titolo, descrizione, og:title, og:description),
+# riga 5 "---", poi il contenuto dell'articolo (dall'occhiello alla checklist).
+# Escono in docs/<sezione>/<lezione>.html, SOVRASCRIVENDO le pagine che ci sono già.
+# L'indice della sezione (docs/<sezione>/index.html) si scrive a mano.
+#
+# Sezione nuova: aggiungi un caso qui sotto e una voce in SEZIONI_MENU (che finisce nel menu in alto delle pagine
+# generate: nelle pagine scritte a mano, home e indici, il link va aggiunto a mano).
 set -e
-SITO="$(cd "$(dirname "$0")/.." && pwd)/docs/al-lavoro"   # da generalizzare per sezione
-FR="$(dirname "$0")/frammenti"   # frammenti: righe 1-4 metadati, riga 5 "---", poi il contenuto
+sez="$1"
+case "$sez" in
+  al-lavoro)
+    NOME="L'IA al lavoro"
+    slugs=(email riassumere excel verbali tradurre correggere idee imparare)
+    etichette=("Scrivere email" "Riassumere documenti" "Formule di Excel" "Verbali di riunione" "Tradurre e adattare" "Correggere un testo" "Trovare idee" "Imparare un programma")
+    ;;
+  come-chiedere)
+    NOME="Come chiedere"
+    slugs=(contesto forma conversare controllare ruoli)
+    etichette=("Dare il contesto" "Chiedere la forma giusta" "Correggere il tiro" "Ragionare e controllare" "Ruoli e allenamenti")
+    ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere"; exit 1 ;;
+esac
 
-slugs=(email riassumere excel verbali tradurre correggere idee imparare)
-etichette=("Scrivere email" "Riassumere documenti" "Formule di Excel" "Verbali di riunione" "Tradurre e adattare" "Correggere un testo" "Trovare idee" "Imparare un programma")
+# Voci del menu in alto, nell'ordine: cartella|nome
+SEZIONI_MENU=("al-lavoro|L'IA al lavoro" "come-chiedere|Come chiedere")
+
+RADICE="$(cd "$(dirname "$0")/.." && pwd)"
+SITO="$RADICE/docs/$sez"
+FR="$RADICE/bozze/$sez"
+mkdir -p "$SITO"
 n=${#slugs[@]}
+
+menu() {
+  echo '        <a href="../index.html">Home</a>'
+  for voce in "${SEZIONI_MENU[@]}"; do
+    cartella=${voce%%|*}; nome=${voce#*|}
+    if [ "$cartella" = "$sez" ]; then
+      printf '        <a href="index.html" aria-current="true">%s</a>\n' "$nome"
+    else
+      printf '        <a href="../%s/index.html">%s</a>\n' "$cartella" "$nome"
+    fi
+  done
+  echo '        <a href="../index.html#pagine">Tutte le pagine</a>'
+}
 
 for i in "${!slugs[@]}"; do
   s=${slugs[$i]}
@@ -25,7 +64,7 @@ cat <<'EOF'
 EOF
 printf '  <title>%s — IA alla mano</title>\n' "$TITOLO"
 printf '  <meta name="description" content="%s">\n' "$DESC"
-printf '  <link rel="canonical" href="https://littlehouse-ai.github.io/al-lavoro/%s.html">\n' "$s"
+printf '  <link rel="canonical" href="https://littlehouse-ai.github.io/%s/%s.html">\n' "$sez" "$s"
 cat <<'EOF'
   <link rel="icon" href="../immagini/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('tema');if(t==='chiaro'||t==='scuro')document.documentElement.dataset.tema=t}catch(e){}</script>
@@ -39,7 +78,7 @@ cat <<'EOF'
 EOF
 printf '  <meta property="og:title" content="%s">\n' "$OGT"
 printf '  <meta property="og:description" content="%s">\n' "$OGD"
-printf '  <meta property="og:url" content="https://littlehouse-ai.github.io/al-lavoro/%s.html">\n' "$s"
+printf '  <meta property="og:url" content="https://littlehouse-ai.github.io/%s/%s.html">\n' "$sez" "$s"
 cat <<'EOF'
   <meta name="twitter:card" content="summary">
 
@@ -56,9 +95,9 @@ cat <<'EOF'
         IA alla mano
       </a>
       <nav class="menu" id="menu" aria-label="Pagine">
-        <a href="../index.html">Home</a>
-        <a href="index.html" aria-current="true">L'IA al lavoro</a>
-        <a href="../index.html#pagine">Tutte le pagine</a>
+EOF
+menu
+cat <<'EOF'
       </nav>
       <button class="tondo tema" type="button" aria-label="Cambia tema">
         <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -74,12 +113,12 @@ cat <<'EOF'
       <details class="laterale-box" open>
         <summary>In questa pagina</summary>
         <div class="laterale-elenco">
-          <p class="laterale-titolo"><a href="index.html">L'IA al lavoro</a></p>
-          <ol class="lezioni">
 EOF
+printf '          <p class="laterale-titolo"><a href="index.html">%s</a></p>\n' "$NOME"
+echo '          <ol class="lezioni">'
 for j in "${!slugs[@]}"; do
   if [ "$j" -eq "$i" ]; then
-    printf '            <li data-lezione="al-lavoro/%s">\n              <a href="%s.html" aria-current="page">%s</a>\n' "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
+    printf '            <li data-lezione="%s/%s">\n              <a href="%s.html" aria-current="page">%s</a>\n' "$sez" "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
     cat <<'EOF'
               <ol class="paragrafi">
                 <li><a href="#in-breve">In breve</a></li>
@@ -93,7 +132,7 @@ for j in "${!slugs[@]}"; do
             </li>
 EOF
   else
-    printf '            <li data-lezione="al-lavoro/%s"><a href="%s.html">%s</a></li>\n' "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
+    printf '            <li data-lezione="%s/%s"><a href="%s.html">%s</a></li>\n' "$sez" "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
   fi
 done
 cat <<'EOF'
@@ -133,5 +172,5 @@ cat <<'EOF'
 </html>
 EOF
   } > "$out"
-  echo "scritta $s.html"
+  echo "scritta $sez/$s.html"
 done
