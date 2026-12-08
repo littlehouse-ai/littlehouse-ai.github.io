@@ -3,3 +3,8 @@
 service-account.json
 desktop.ini
 Thumbs.db
+
+# Note private del progetto (backup nel repo .git-note, sul fuserver)
+CLAUDE.md
+BACKLOG.md
+.git-note/
