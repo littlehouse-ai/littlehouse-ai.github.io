@@ -320,7 +320,7 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 2.2rem 1.25rem 4rem
   font-size: .85rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
   color: var(--accento); margin: 0;
 }
-.sottotitolo { font-size: 1.22rem; color: var(--tenue); max-width: 36rem; }
+.sottotitolo { font-size: 1.22rem; color: var(--tenue); } /* larga quanto la colonna del testo */
 
 /* ---------- Riquadri fissi: In breve, Prova tu, Attenzione ---------- */
 
@@ -454,6 +454,39 @@ main.largo > h2::before, article > h2::before {
 
 .regole { padding-left: 1.3rem; }
 .regole li { margin-bottom: .6rem; }
+
+/* ---------- Gioco "indovina la parola successiva" ----------
+   Senza JavaScript tutti i turni e le percentuali sono visibili; con JavaScript si scoprono un turno alla volta. */
+
+.gioco { border: 1px solid var(--linea); border-radius: var(--raggio); background: var(--superficie); padding: 1rem 1.2rem; margin: 1.4rem 0; }
+.gioco > .etichetta { margin-top: 0; }
+.turni { list-style: none; padding: 0; margin: 0; }
+.turno + .turno { border-top: 1px dashed var(--linea); margin-top: 1rem; padding-top: 1rem; }
+.js .turno:not(.aperto) { display: none; }
+.turno-frase { font-size: 1.12rem; margin-bottom: .5rem; }
+.buco { display: inline-block; min-width: 4.5em; border-bottom: 2px solid var(--accento); }
+.opzioni { display: grid; gap: .45rem; margin: .4rem 0 .8rem; }
+.opzione {
+  position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  font: inherit; font-size: 1rem; text-align: left; color: var(--inchiostro);
+  border: 2px solid var(--linea); background: var(--carta); border-radius: 10px; padding: .4rem .8rem;
+  transition: border-color .2s;
+}
+.opzione::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--p) * 1%);
+  background: var(--accento-chiaro); transition: width .7s var(--dolce);
+}
+.opzione > span { position: relative; }
+.opzione .perc { font-weight: 700; color: var(--tenue); }
+.js .opzione { cursor: pointer; }
+.js .opzione:hover:not(:disabled) { border-color: var(--accento); }
+.js .opzione:disabled { cursor: default; }
+.opzione.scelta { border-color: var(--accento); }
+.js .turno:not(.svelato) .opzione::before { width: 0; }
+.js .turno:not(.svelato) .perc { visibility: hidden; }
+.js .turno:not(.svelato) .turno-nota { display: none; }
+.js .turno.svelato .turno-nota { animation: .35s var(--dolce) both entra; }
+.turno-nota { font-size: 1rem; }
 
 /* ---------- Quiz ---------- */
 
@@ -589,6 +622,12 @@ main.largo > h2::before, article > h2::before {
 /* Livello di una lezione: Base ●○○○, Medio ●●○○, Avanzato ●●●○, Esperto ●●●● (nella riga .meta e nelle schede) */
 .grado { display: inline-flex; align-items: baseline; gap: .4rem; font-weight: 700; color: var(--accento-forte); white-space: nowrap; }
 .grado .pallini { color: var(--accento); letter-spacing: .1em; font-size: .85em; font-family: system-ui, sans-serif; }
+/* Un colore per livello, come le etichette degli esercizi: verde, blu, ambra; viola per Esperto */
+.grado.base { color: var(--prova-bordo); }
+.grado.medio { color: var(--breve-bordo); }
+.grado.avanzato { color: var(--attenzione-bordo); }
+.grado.esperto { color: var(--ricetta-num); }
+.grado.base .pallini, .grado.medio .pallini, .grado.avanzato .pallini, .grado.esperto .pallini { color: inherit; }
 .scheda .num { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .scheda .grado { font-size: .85rem; }
 .solo-lettori {
@@ -738,6 +777,8 @@ details.soluzione .dentro { padding-bottom: .6rem; }
 @media print {
   .testata, .copia, .scelte, .salta, .laterale { display: none !important; }
   .lezione { display: block; }
-  .js .spiegazione { display: block; }
+  .js .spiegazione, .js .turno, .js .turno .turno-nota { display: block !important; }
+  .js .turno .perc { visibility: visible !important; }
+  .js .turno .opzione::before { width: calc(var(--p) * 1%) !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
 }
