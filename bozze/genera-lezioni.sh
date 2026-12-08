@@ -43,7 +43,12 @@ case "$sez" in
     slugs=(perche progetti app script metodo sicurezza)
     etichette=("Perché è brava a programmare" "Progetti e artefatti" "Una piccola app in un file" "Script per i tuoi programmi" "Come si lavora su un programma" "Sicurezza e responsabilità")
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|costruire"; exit 1 ;;
+  sul-tuo-pc)
+    NOME="L'IA sul tuo PC e nei programmi"
+    slugs=(salto agenti perche-locale cosa-serve testo-immagini-voce permessi)
+    etichette=("Il salto dal browser al PC" "L'IA collegata ai programmi" "Perché un'IA in locale" "Cosa serve: scheda video e memoria" "Testo, immagini e voce in locale" "Permessi, sicurezza e aggiornamenti")
+    ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|costruire|sul-tuo-pc"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"

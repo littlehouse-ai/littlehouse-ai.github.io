@@ -39,6 +39,14 @@ di un programma e cosa no (richiesta dell'Autore), più password, dati, manutenz
 
 ## 09 Per i più curiosi: l'IA sul tuo PC e nei tuoi programmi (cartella `sul-tuo-pc/`, livello Esperto)
 
+**Fatta il 2026-12-08** (`docs/sul-tuo-pc/`, frammenti in `bozze/sul-tuo-pc/`). Livelli: salto e perche-locale
+Avanzato (non chiedono di installare niente), le altre quattro Esperto. Esempi: quaranta fatture al mese (prima lo
+script con la colonna "da controllare", il salto solo dopo), segnaposto della cena dall'elenco Excel all'SVG con un
+agente (piano, permesso, resoconto), consulente del lavoro con il modello locale e la prova del Wi-Fi spento, numeri di
+Gestione attività e regola a spanne (poco più di mezzo GB per miliardo di parametri, versione compressa), riunione
+trascritta e riassunta in locale con i minuti per ricontrollare, offerta in PDF con istruzioni nascoste (prompt
+injection). Nessun marchio di prodotti di IA: i nomi andranno in "Gli strumenti".
+
 1. **Il salto: dagli strumenti online al PC**. Cosa cambia rispetto a progetti e artefatti: l'IA lavora sui tuoi
    file e con i tuoi programmi. Quando conviene (esigenze su misura, file locali, programmi specifici, lavori
    ripetuti) e quando no; cosa costa: installazione, configurazione, responsabilità su quello che l'IA fa.
@@ -53,4 +61,4 @@ di un programma e cosa no (richiesta dell'Autore), più password, dati, manutenz
 
 ## Da decidere
 
-- Quale fare prima. Suggerimento: la 08, che non richiede hardware e interessa a più persone.
+- ~~Quale fare prima~~: fatte entrambe, prima la 08 e poi la 09 (2026-12-08).
