@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Costruire con l'IA: script, piccole app e strumenti su misura in sei lezioni — IA alla mano</title>
+  <meta name="description" content="Creare programmi con l'intelligenza artificiale anche senza saper programmare: progetti e artefatti, piccole app in un file, script per Excel, Blender e Inkscape, il metodo per non perdersi, sicurezza e responsabilità. Sei lezioni brevi, con esempi ed esercizi per casa.">
+  <link rel="canonical" href="https://littlehouse-ai.github.io/costruire/">
+  <link rel="icon" href="../immagini/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('tema');if(t==='chiaro'||t==='scuro')document.documentElement.dataset.tema=t}catch(e){}</script>
+  <meta name="theme-color" content="#2f4f47" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#283a35" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../font/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="IA alla mano">
+  <meta property="og:title" content="Costruire con l'IA: sei lezioni per creare script e piccole app, anche senza saper programmare">
+  <meta property="og:description" content="Un quiz per i colleghi, un'app per dividere le spese, cento foto rinominate in un secondo. Come farsi aiutare dall'IA a costruire, e cosa non copiare.">
+  <meta property="og:url" content="https://littlehouse-ai.github.io/costruire/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="../stile/stile.css">
+  <script src="../stile/pagina.js" defer></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="dentro">
+      <a class="marchio" href="../index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 15.5 16 8l8 7.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--carta)"/></svg>
+        IA alla mano
+      </a>
+      <nav class="menu" id="menu" aria-label="Pagine">
+        <a href="../index.html">Home</a>
+        <details class="sezioni">
+          <summary class="attuale">Sezioni</summary>
+          <ul class="sezioni-elenco">
+            <li><a href="../al-lavoro/index.html"><span class="sez-num">01</span>L'IA al lavoro</a></li>
+            <li><a href="../come-chiedere/index.html"><span class="sez-num">02</span>Come chiedere</a></li>
+            <li><a href="../cos-e-davvero/index.html"><span class="sez-num">03</span>Cos'è, davvero</a></li>
+            <li><a href="../verificare/index.html"><span class="sez-num">04</span>Il kit di verifica</a></li>
+            <li><a href="../privacy/index.html"><span class="sez-num">05</span>Privacy e sicurezza</a></li>
+            <li class="arrivo"><span class="voce"><span class="sez-num">06</span>Gli strumenti<span class="sez-stato">in arrivo</span></span></li>
+            <li class="arrivo"><span class="voce"><span class="sez-num">07</span>Immagini, voce, video<span class="sez-stato">in arrivo</span></span></li>
+            <li><a href="index.html" aria-current="page"><span class="sez-num">08</span>Costruire con l'IA</a></li>
+            <li class="arrivo"><span class="voce"><span class="sez-num">09</span>L'IA sul tuo PC e nei programmi<span class="sez-stato">in arrivo</span></span></li>
+            <li class="arrivo"><span class="voce"><span class="sez-num">10</span>Glossario<span class="sez-stato">in arrivo</span></span></li>
+            <li class="tutte"><a href="../index.html#pagine">Tutte le pagine →</a></li>
+          </ul>
+        </details>
+      </nav>
+      <button class="tondo tema" type="button" aria-label="Cambia tema">
+        <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="tondo apri-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span class="righe"></span></button>
+    </div>
+  </header>
+
+  <main id="contenuto" class="lezione">
+
+    <aside class="laterale" aria-label="Lezioni della sezione">
+      <details class="laterale-box" open>
+        <summary>Le lezioni</summary>
+        <div class="laterale-elenco">
+          <p class="laterale-titolo"><a href="index.html" aria-current="page">Costruire con l'IA</a></p>
+          <ol class="lezioni">
+            <li data-lezione="costruire/perche"><a href="perche.html">Perché è brava a programmare</a></li>
+            <li data-lezione="costruire/progetti"><a href="progetti.html">Progetti e artefatti</a></li>
+            <li data-lezione="costruire/app"><a href="app.html">Una piccola app in un file</a></li>
+            <li data-lezione="costruire/script"><a href="script.html">Script per i tuoi programmi</a></li>
+            <li data-lezione="costruire/metodo"><a href="metodo.html">Come si lavora su un programma</a></li>
+            <li data-lezione="costruire/sicurezza"><a href="sicurezza.html">Sicurezza e responsabilità</a></li>
+          </ol>
+        </div>
+      </details>
+    </aside>
+
+    <article>
+      <p class="occhiello">Sezione 08</p>
+      <h1>Costruire con l'IA</h1>
+      <p class="sottotitolo">Programmare è una delle cose in cui l'IA rende di più. E oggi, per approfittarne, non serve
+        saper programmare: serve saper descrivere quello che vuoi, provarlo e controllarlo. Sei lezioni, dagli strumenti
+        già pronti nel browser fino agli script per i programmi che usi ogni giorno.</p>
+
+      <div class="riquadro breve">
+        <p class="etichetta">In breve</p>
+        <ul>
+          <li>Tu <strong>descrivi il risultato</strong>, l'IA scrive il codice, tu <strong>provi e controlli</strong>. Sempre su una copia.</li>
+          <li>Si parte <strong>senza installare niente</strong>: progetti e artefatti nei servizi online, poi piccole app in un file.</li>
+          <li>Le <strong>funzioni</strong> si possono rifare; codice, testi, grafica e marchi di altri <strong>no</strong>.</li>
+        </ul>
+      </div>
+
+      <p>Le lezioni salgono di un gradino alla volta. Le prime tre si fanno tutte nel browser: perché l'IA è brava a
+        programmare, gli strumenti già pronti nei servizi online, e una piccola app tutta tua. La quarta entra nei programmi
+        che usi già, Excel, Blender, Inkscape, le cartelle del computer. La quinta è il metodo per non perdersi, l'ultima
+        le responsabilità di chi costruisce. Il gradino ancora sopra, con l'IA che lavora da sola sul tuo computer, è
+        nella sezione 09.</p>
+
+      <h2>Le lezioni</h2>
+      <ul class="schede">
+        <li>
+          <a class="scheda" href="perche.html">
+            <div class="num">1<span class="grado medio"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●○○</span>Medio</span></div>
+            <h3>Perché è brava a programmare</h3>
+            <p>Il codice si prova subito. La macro del lunedì, e i tuoi tre compiti: descrivere, provare, controllare.</p>
+            <p class="progresso" data-lezione="costruire/perche"></p>
+          </a>
+        </li>
+        <li>
+          <a class="scheda" href="progetti.html">
+            <div class="num">2<span class="grado medio"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●○○</span>Medio</span></div>
+            <h3>Progetti e artefatti</h3>
+            <p>Senza installare niente: uno spazio con i tuoi file e le tue regole, e un quiz costruito e provato in dieci minuti.</p>
+            <p class="progresso" data-lezione="costruire/progetti"></p>
+          </a>
+        </li>
+        <li>
+          <a class="scheda" href="app.html">
+            <div class="num">3<span class="grado avanzato"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●●○</span>Avanzato</span></div>
+            <h3>Una piccola app in un file</h3>
+            <p>Chi deve quanto a chi, dopo la vacanza. Un file HTML che si apre con un doppio clic, anche senza internet.</p>
+            <p class="progresso" data-lezione="costruire/app"></p>
+          </a>
+        </li>
+        <li>
+          <a class="scheda" href="script.html">
+            <div class="num">4<span class="grado avanzato"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●●○</span>Avanzato</span></div>
+            <h3>Script per i tuoi programmi</h3>
+            <p>214 foto rinominate in un secondo, cinquanta oggetti in Blender, un foglio per Inkscape. Con la prova a vuoto.</p>
+            <p class="progresso" data-lezione="costruire/script"></p>
+          </a>
+        </li>
+        <li>
+          <a class="scheda" href="metodo.html">
+            <div class="num">5<span class="grado avanzato"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●●○</span>Avanzato</span></div>
+            <h3>Come si lavora su un programma</h3>
+            <p>Una modifica alla volta, le versioni salvate, la lista delle prove, e ripartire puliti con un riepilogo.</p>
+            <p class="progresso" data-lezione="costruire/metodo"></p>
+          </a>
+        </li>
+        <li>
+          <a class="scheda" href="sicurezza.html">
+            <div class="num">6<span class="grado medio"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●○○</span>Medio</span></div>
+            <h3>Sicurezza e responsabilità</h3>
+            <p>Cosa si può copiare di un programma e cosa no, due casi famosi, e quando serve un programmatore vero.</p>
+            <p class="progresso" data-lezione="costruire/sicurezza"></p>
+          </a>
+        </li>
+      </ul>
+
+      <section class="uso" id="regole">
+        <h2>Le regole del costruttore</h2>
+        <p>Cinque abitudini che valgono per una macro come per un'app.</p>
+        <ol class="regole">
+          <li><strong>Descrivi il risultato, non il codice.</strong> Cosa entra, cosa esce, per chi è, con un esempio.
+            <a href="perche.html">Lezione 1</a></li>
+          <li><strong>Prova come un altro.</strong> Clicca tutto, sbaglia apposta, usa numeri di cui sai il risultato.
+            <a href="app.html">Lezione 3</a></li>
+          <li><strong>Copia e prova a vuoto.</strong> Mai la prima volta sui file veri; se si può, prima lo script dice cosa farebbe.
+            <a href="script.html">Lezione 4</a></li>
+          <li><strong>Un passo alla volta, con le versioni.</strong> Una modifica, le prove, una copia salvata.
+            <a href="metodo.html">Lezione 5</a></li>
+          <li><strong>Funzioni sì, identità no.</strong> Rifai cosa fa un programma, non il suo codice, i testi, la grafica o il nome.
+            <a href="sicurezza.html">Lezione 6</a></li>
+        </ol>
+      </section>
+
+      <section class="uso" id="quiz">
+        <h2>Mettiti alla prova</h2>
+        <p>Cinque domande veloci, vero o falso.</p>
+        <ol class="quiz">
+          <li class="domanda" data-giusta="falso">
+            <p>Per farmi costruire una piccola app dall'IA devo saper programmare.</p>
+            <div class="scelte"><button type="button" data-risposta="vero">Vero</button><button type="button" data-risposta="falso">Falso</button></div>
+            <p class="spiegazione"><span class="verdetto"></span>Falso: devi saper descrivere cosa vuoi, provarla e controllare il risultato. Il codice lo scrive l'IA.</p>
+          </li>
+          <li class="domanda" data-giusta="falso">
+            <p>Se una macro non dà errori, ha fatto sicuramente la cosa giusta.</p>
+            <div class="scelte"><button type="button" data-risposta="vero">Vero</button><button type="button" data-risposta="falso">Falso</button></div>
+            <p class="spiegazione"><span class="verdetto"></span>Falso: il programma più pericoloso è quello che funziona ma fa la cosa sbagliata, come mescolare le colonne in silenzio. Il risultato si guarda sempre.</p>
+          </li>
+          <li class="domanda" data-giusta="vero">
+            <p>Un'app in un unico file HTML, senza collegamenti esterni, funziona anche senza internet.</p>
+            <div class="scelte"><button type="button" data-risposta="vero">Vero</button><button type="button" data-risposta="falso">Falso</button></div>
+            <p class="spiegazione"><span class="verdetto"></span>Vero: tutto quello che serve è dentro il file, e il browser sa aprirlo. Basta un doppio clic.</p>
+          </li>
+          <li class="domanda" data-giusta="falso">
+            <p>Chiedere tre modifiche insieme fa risparmiare tempo.</p>
+            <div class="scelte"><button type="button" data-risposta="vero">Vero</button><button type="button" data-risposta="falso">Falso</button></div>
+            <p class="spiegazione"><span class="verdetto"></span>Falso: se qualcosa si rompe non sai quale delle tre è stata. Una modifica alla volta, con le prove, è più veloce alla fine.</p>
+          </li>
+          <li class="domanda" data-giusta="vero">
+            <p>Posso costruire un programma che fa le stesse cose di uno famoso, se non ne copio codice, testi, grafica e nome.</p>
+            <div class="scelte"><button type="button" data-risposta="vero">Vero</button><button type="button" data-risposta="falso">Falso</button></div>
+            <p class="spiegazione"><span class="verdetto"></span>Vero, in generale: idee e funzioni non sono protette dal diritto d'autore. Attenzione però alle condizioni d'uso e, per i prodotti da vendere, ai brevetti.</p>
+          </li>
+        </ol>
+      </section>
+
+      <nav class="avanti" aria-label="Pagine vicine">
+        <a href="../index.html">← Torna alla home</a>
+        <a href="perche.html">Comincia: Perché è brava a programmare →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="piede">
+    <div class="dentro">
+      <p><strong>IA alla mano</strong> · aggiornato a dicembre 2026</p>
+      <p>Nessun tracciamento, nessun cookie, nessuna pubblicità. Il sito è aperto:
+        <a href="https://github.com/littlehouse-ai/littlehouse-ai.github.io">i testi sono su GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

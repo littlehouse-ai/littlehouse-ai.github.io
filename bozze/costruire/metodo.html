@@ -1,0 +1,238 @@
+Come si lavora con l'IA su un programma
+Il metodo per costruire e migliorare un programma con l'intelligenza artificiale senza perdersi: una modifica alla volta, descrivere cosa succede, salvare le versioni che funzionano, una lista di prove, e ripartire puliti tra una fase e l'altra. Esempio guidato ed esercizi per casa.
+Come si lavora con l'IA su un programma, con esercizi per casa
+Tre modifiche insieme e le spese di ieri spariscono. Una modifica alla volta, le versioni salvate e la lista delle prove: il metodo per non perdersi.
+---
+      <p class="occhiello">Costruire con l'IA · Lezione 5 di 6</p>
+      <h1>Come si lavora su un programma</h1>
+      <p class="sottotitolo">La prima versione di un'app arriva in un minuto. Il difficile viene dopo, quando la vuoi
+        migliorare: una modifica ne rompe un'altra, la conversazione si allunga, non sai più quale versione funzionava.
+        Qui impari il metodo che usano anche i programmatori, adattato a chi non programma.</p>
+      <p class="meta"><span class="grado avanzato"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●●○</span>Avanzato</span><span>⏱ 9 minuti di lettura</span><span>✎ 3 esercizi per casa, circa 40 minuti</span></p>
+
+      <section id="in-breve">
+        <div class="riquadro breve">
+          <p class="etichetta">In breve</p>
+          <ul>
+            <li><strong>Una modifica alla volta</strong>, e dopo ogni modifica una prova. Tre cambi insieme sono tre possibili guasti mescolati.</li>
+            <li>Quando qualcosa non va, descrivi <strong>cosa hai fatto, cosa ti aspettavi, cosa è successo</strong>. "Non funziona" non aiuta.</li>
+            <li><strong>Salva le versioni</strong> che funzionano, tieni una <strong>lista di prove</strong>, e tra una fase e l'altra riparti da un riepilogo.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="uso" id="esempio">
+        <h2>Un esempio guidato</h2>
+        <p>Riprendi l'app delle spese della <a href="app.html">lezione 3</a>, salvata come <code>spese-v1.html</code>. Dopo
+          averla usata una settimana, hai tre idee: un pulsante per copiare il riepilogo da mandare in chat, il tema scuro,
+          e le categorie di spesa.</p>
+
+        <figure class="chat" data-passo="1">
+          <figcaption>Primo passo: tutto insieme</figcaption>
+          <div class="chat-corpo">
+            <div class="fumetto tu"><span class="chi">Tu</span>
+              <p>Aggiungi un pulsante per copiare il riepilogo, il tema scuro e le categorie di spesa (cibo, viaggio,
+                alloggio).</p>
+            </div>
+            <div class="fumetto ia"><span class="chi">IA</span><p>Ecco la nuova versione, con le tre novità.</p></div>
+            <div class="fumetto tu"><span class="chi">Tu</span><p>Non funziona più niente, le spese sono sparite!</p></div>
+            <div class="fumetto ia"><span class="chi">IA</span><p>Mi dispiace. Ho riscritto l'app da capo in modo più semplice e robusto: prova questa.</p></div>
+          </div>
+        </figure>
+        <ul class="osservazioni">
+          <li class="no">Tre modifiche insieme: se qualcosa si rompe, non sai quale delle tre è stata.</li>
+          <li class="no">"Non funziona più niente" non dice niente. L'IA ha tirato a indovinare, e ha riscritto tutto: ora rischi guasti nuovi.</li>
+          <li class="si">Per fortuna c'è la <code>v1</code>, salvata e funzionante.</li>
+        </ul>
+
+        <figure class="chat" data-passo="2">
+          <figcaption>Secondo passo: una cosa alla volta, descritta bene</figcaption>
+          <div class="chat-corpo">
+            <div class="fumetto tu"><span class="chi">Tu</span>
+              <p>Ripartiamo da questa versione, che funzionava: [incolli spese-v1.html]. Aggiungi solo il pulsante per
+                copiare il riepilogo. Non cambiare nient'altro.</p>
+            </div>
+            <div class="fumetto ia"><span class="chi">IA</span><p>Fatto: ho aggiunto solo il pulsante "Copia il riepilogo", sotto i conti. Il resto è identico.</p></div>
+            <div class="fumetto tu"><span class="chi">Tu</span>
+              <p>Il pulsante funziona. Però ho notato una cosa: le spese che avevo salvato ieri con la v1 non ci sono più.
+                Quelle nuove invece restano salvate, anche se chiudo la pagina.</p>
+            </div>
+            <div class="fumetto ia"><span class="chi">IA</span>
+              <p>Trovato: nell'aggiungere il pulsante ho cambiato anche il nome con cui l'app salva i dati nel browser.
+                Le spese di ieri sono ancora lì, ma sotto il nome vecchio. Ho rimesso il nome di prima: ricarica la pagina e
+                le ritrovi.</p>
+            </div>
+          </div>
+        </figure>
+        <ul class="osservazioni">
+          <li class="si">Una modifica sola: il guasto può venire solo da lì.</li>
+          <li class="si">La descrizione precisa (le vecchie sparite, le nuove restano) ha portato l'IA dritta alla causa.</li>
+          <li class="forse">Ha cambiato una cosa che non le avevi chiesto. Succede: per questo dopo ogni modifica si riprova <em>tutto</em>, non solo la novità.</li>
+        </ul>
+
+        <figure class="chat" data-passo="3">
+          <figcaption>Terzo passo: la lista delle prove</figcaption>
+          <div class="chat-corpo">
+            <div class="fumetto tu"><span class="chi">Tu</span><p>Funziona, la salvo come v2. Fammi una lista di prove da rifare dopo ogni modifica, così non mi sfugge niente.</p></div>
+            <div class="fumetto ia"><span class="chi">IA</span>
+              <ol>
+                <li>Aggiungi tre persone e una spesa per ciascuno: i conti tornano?</li>
+                <li>Una spesa con i decimali e la virgola: 12,50.</li>
+                <li>Una spesa solo per due persone.</li>
+                <li>Chiudi e riapri la pagina: le spese ci sono ancora?</li>
+                <li>Apri l'app dal telefono.</li>
+              </ol>
+            </div>
+          </div>
+        </figure>
+        <p>Il tema scuro e le categorie arriveranno nelle prossime due modifiche, una alla volta, ognuna con le sue cinque
+          prove e la sua versione salvata. È più lento? Di qualche minuto. Ma non perderai mai più un pomeriggio a capire
+          cosa si è rotto, e quando.</p>
+        <p class="nota">Le risposte in questa pagina sono esempi. Ogni IA risponde con parole un po' diverse: è normale.</p>
+      </section>
+
+      <section class="uso" id="come-funziona">
+        <h2>Perché funziona</h2>
+        <p>Un programma è fatto di pezzi che si toccano tra loro: cambiarne uno può rompere un altro, anche lontano. I
+          programmatori lo sanno bene, e lavorano a piccoli passi, con le versioni salvate e le prove ripetute. Con l'IA
+          vale ancora di più: a volte, per fare la modifica che chiedi, cambia anche altro, senza dirtelo.</p>
+
+        <ol class="ricetta">
+          <li><strong>Un passo alla volta</strong><span>Una modifica, una prova. Se si rompe qualcosa, sai subito perché.</span></li>
+          <li><strong>"Non cambiare nient'altro"</strong><span>Scrivilo nella richiesta: riduce le sorprese, anche se non le elimina.</span></li>
+          <li><strong>Descrivi il comportamento</strong><span>Cosa hai fatto, cosa ti aspettavi, cosa è successo. Il "come" lo trova l'IA.</span></li>
+          <li><strong>Le versioni</strong><span><code>v1</code>, <code>v2</code>, <code>v3</code>: quando una modifica va storta, torni all'ultima buona e riparti da lì.</span></li>
+          <li><strong>La lista delle prove</strong><span>Sempre le stesse cinque prove dopo ogni modifica, comprese quelle sulle cose "vecchie".</span></li>
+        </ol>
+
+        <p><strong>Quando la pagina resta bianca.</strong> A volte una modifica rompe tutto e la pagina non mostra niente.
+          Nel browser del computer premi F12: si apre un pannello per sviluppatori. Nella scheda "Console" c'è quasi sempre un
+          messaggio rosso: copialo e incollalo all'IA così com'è. Per lei è come un referto: di solito capisce subito dove
+          sta il problema.</p>
+        <p><strong>Quando la conversazione si allunga.</strong> Dopo tante modifiche la conversazione è piena di versioni
+          vecchie, e l'IA può confonderle con quella buona. È il momento del passaggio di consegne che hai visto in
+          <a href="../come-chiedere/conversare.html">Correggere il tiro</a>: un riepilogo di cosa fa l'app e cosa avete
+          deciso, una conversazione nuova, e come primo messaggio il riepilogo più l'ultima versione salvata. Si riparte
+          puliti, con meno confusione e meno token.</p>
+      </section>
+
+      <section class="uso" id="varianti">
+        <h2>Tre situazioni tipiche</h2>
+
+        <div class="variante">
+          <h3>Una modifica, e solo quella</h3>
+          <p>La richiesta tipo per ogni miglioramento.</p>
+          <pre class="richiesta">Parti da questa versione, che funziona: <span class="segnaposto">[incolla il file, o indica l'ultima versione]</span>. Aggiungi solo questo: <span class="segnaposto">[una modifica]</span>. Non cambiare nient'altro, nemmeno i nomi o il modo in cui si salvano i dati. Alla fine dimmi in due righe cosa hai cambiato.</pre>
+          <button class="copia" type="button">Copia la richiesta</button>
+        </div>
+
+        <div class="variante">
+          <h3>Un guasto</h3>
+          <p>I tre elementi che servono, sempre gli stessi.</p>
+          <pre class="richiesta">Dopo l'ultima modifica c'è un problema. Ho fatto questo: <span class="segnaposto">[i passi]</span>. Mi aspettavo questo: <span class="segnaposto">[il risultato giusto]</span>. Invece è successo questo: <span class="segnaposto">[cosa vedi]</span>. Messaggio d'errore, se c'è: <span class="segnaposto">[copiato esattamente]</span>. Prima di correggere, spiegami qual è la causa.</pre>
+          <button class="copia" type="button">Copia la richiesta</button>
+        </div>
+
+        <div class="variante">
+          <h3>Ripartire puliti</h3>
+          <p>A fine giornata, o quando la conversazione comincia a confondersi.</p>
+          <pre class="richiesta">Scrivi un riepilogo per riprendere il lavoro in una conversazione nuova: cosa fa l'app, come è organizzata, cosa abbiamo deciso e perché, cosa abbiamo scartato, cosa resta da fare, e la lista delle prove. Niente storia delle prove fatte: solo lo stato attuale.</pre>
+          <button class="copia" type="button">Copia la richiesta</button>
+        </div>
+      </section>
+
+      <section class="uso" id="esercizi">
+        <h2>Esercizi per casa</h2>
+
+        <div class="esercizio">
+          <div class="esercizio-testa"><span class="livello facile">Facile</span><span class="durata">10 minuti</span></div>
+          <h3>1. La console</h3>
+          <p>Apri una qualsiasi pagina web dal computer e premi F12. Cerca la scheda "Console".</p>
+          <h4>Cosa osservare</h4>
+          <ul>
+            <li>Ci sono messaggi? Di che colore?</li>
+            <li>Copiane uno e chiedi all'IA: <em>"Cosa vuol dire questo messaggio, in parole semplici?"</em></li>
+          </ul>
+          <details class="soluzione">
+            <summary>Cosa è normale aspettarsi</summary>
+            <div class="dentro">
+              <p>Anche i siti più famosi hanno qualche messaggio giallo o rosso nella console: non vuol dire che siano rotti.
+                L'esercizio serve solo a sapere dove guardare. Quando la tua app resta bianca, è lì che trovi l'indizio. Per
+                chiudere il pannello, premi di nuovo F12.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="esercizio">
+          <div class="esercizio-testa"><span class="livello medio">Medio</span><span class="durata">15 minuti</span></div>
+          <h3>2. Tre modifiche, una alla volta</h3>
+          <p>Prendi un'app che hai fatto nella <a href="app.html">lezione 3</a>, salvata come <code>v1</code>. Scegli tre
+            miglioramenti.</p>
+          <ol class="passi">
+            <li>Chiedine uno con la richiesta "Una modifica, e solo quella".</li>
+            <li>Fai le tue prove, salva la <code>v2</code>. Poi il secondo, poi il terzo.</li>
+          </ol>
+          <h4>Cosa osservare</h4>
+          <ul>
+            <li>Qualche modifica ha rotto una cosa che prima funzionava? Te ne sei accorto grazie alle prove?</li>
+          </ul>
+          <details class="soluzione">
+            <summary>Cosa è normale aspettarsi</summary>
+            <div class="dentro">
+              <p>Capita spesso che almeno una modifica tocchi qualcosa che non c'entrava: un pulsante spostato, un colore
+                cambiato, un dato non più salvato. Con le versioni salvate non è un problema: torni indietro di un passo e
+                riformuli la richiesta.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="esercizio">
+          <div class="esercizio-testa"><span class="livello sfida">Sfida</span><span class="durata">15 minuti</span></div>
+          <h3>3. Il passaggio di consegne</h3>
+          <p>Quando la conversazione sulla tua app è diventata lunga, chiedi il riepilogo con la richiesta "Ripartire
+            puliti". Aprine una nuova, incolla riepilogo e ultima versione, e chiedi la modifica successiva.</p>
+          <h4>Cosa osservare</h4>
+          <ul>
+            <li>Nella conversazione nuova l'IA lavora meglio o peggio? Ricorda le decisioni prese?</li>
+          </ul>
+          <details class="soluzione">
+            <summary>Cosa è normale aspettarsi</summary>
+            <div class="dentro">
+              <p>Di solito lavora meglio: ha davanti solo lo stato attuale, senza le versioni vecchie e i tentativi falliti. Se
+                ha dimenticato qualcosa, era assente dal riepilogo: aggiungilo, e la volta dopo il riepilogo sarà più
+                completo.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="uso" id="attenzione">
+        <h2>Attenzione</h2>
+        <div class="riquadro attenzione">
+          <p class="etichetta">Quando si lavora su un programma</p>
+          <ul>
+            <li><strong>"Ho riscritto tutto" è un campanello.</strong> Una riscrittura completa butta via anche le correzioni
+              già fatte. Se succede, riparti dall'ultima versione buona.</li>
+            <li><strong>Riprova anche le cose vecchie.</strong> Il guasto più insidioso è quello in una parte che non hai
+              toccato: lo trovi solo se riprovi tutto.</li>
+            <li><strong>Sapere quando fermarsi.</strong> Se dopo cinque tentativi un problema resta, cambia strada: chiedi
+              all'IA un modo diverso di fare la stessa cosa, o rinuncia a quella funzione.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="uso" id="hai-capito">
+        <h2>Hai capito se…</h2>
+        <p>Spunta quello che ti senti di saper fare. Se manca qualcosa, torna all'esercizio che ne parla.
+          Il pallino della lezione, nella barra laterale, si riempie man mano.</p>
+        <ul class="checklist" data-lezione="costruire/metodo">
+          <li><label><input type="checkbox"><span>Chiedi una modifica alla volta, con "non cambiare nient'altro".</span></label></li>
+          <li><label><input type="checkbox"><span>Descrivi un guasto con cosa hai fatto, cosa ti aspettavi, cosa è successo.</span></label></li>
+          <li><label><input type="checkbox"><span>Salvi le versioni che funzionano e sai tornare indietro.</span></label></li>
+          <li><label><input type="checkbox"><span>Dopo ogni modifica rifai la tua lista di prove.</span></label></li>
+          <li><label><input type="checkbox"><span>Sai trovare il messaggio d'errore nella console, e ripartire puliti con un riepilogo.</span></label></li>
+        </ul>
+        <p class="nota esito-checklist"><span class="conteggio"></span>
+          Le spunte restano salvate solo in questo browser: niente account, nessun dato inviato.
+          <button class="azzera" type="button">Togli tutte le spunte</button></p>
+      </section>

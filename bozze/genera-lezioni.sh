@@ -38,7 +38,12 @@ case "$sez" in
     slugs=(quanto fonti numeri notizie cose-serie)
     etichette=("Quanto controllare" "Risalire alla fonte" "Numeri e date" "Notizie, foto e screenshot" "Salute, soldi e leggi")
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare"; exit 1 ;;
+  costruire)
+    NOME="Costruire con l'IA"
+    slugs=(perche progetti app script metodo sicurezza)
+    etichette=("Perché è brava a programmare" "Progetti e artefatti" "Una piccola app in un file" "Script per i tuoi programmi" "Come si lavora su un programma" "Sicurezza e responsabilità")
+    ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|costruire"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"

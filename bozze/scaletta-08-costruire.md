@@ -15,6 +15,9 @@ Esempi e conversazioni scritti a mano.
 
 ## 08 Costruire con l'IA (cartella `costruire/`, livelli Medio e Avanzato)
 
+**Fatta il 2026-12-08** (`docs/costruire/`). La lezione 6 è diventata "Sicurezza e responsabilità": cosa si può copiare
+di un programma e cosa no (richiesta dell'Autore), più password, dati, manutenzione.
+
 1. **Perché l'IA è brava a programmare** (Medio). Il codice è testo con regole rigide, e si prova subito: se è
    sbagliato, lo vedi. Cosa si può fare senza saper programmare, cosa no. Esempio: una formula che diventa una macro.
 2. **Senza installare niente: progetti e artefatti** (Medio). Gli strumenti già dentro i servizi online. I
