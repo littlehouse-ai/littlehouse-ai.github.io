@@ -1,0 +1,137 @@
+#!/bin/bash
+# Uso una tantum: monta le lezioni di "L'IA al lavoro" da frammenti (righe 1-4 metadati, riga 5 "---", poi il
+# contenuto dell'articolo) dentro la cornice comune. Le pagine prodotte sono HTML statico normale.
+set -e
+SITO="$(cd "$(dirname "$0")/.." && pwd)/docs/al-lavoro"   # da generalizzare per sezione
+FR="$(dirname "$0")/frammenti"   # frammenti: righe 1-4 metadati, riga 5 "---", poi il contenuto
+
+slugs=(email riassumere excel verbali tradurre correggere idee imparare)
+etichette=("Scrivere email" "Riassumere documenti" "Formule di Excel" "Verbali di riunione" "Tradurre e adattare" "Correggere un testo" "Trovare idee" "Imparare un programma")
+n=${#slugs[@]}
+
+for i in "${!slugs[@]}"; do
+  s=${slugs[$i]}
+  f="$FR/$s.html"
+  [ -f "$f" ] || { echo "manca $f"; continue; }
+  TITOLO=$(sed -n 1p "$f"); DESC=$(sed -n 2p "$f"); OGT=$(sed -n 3p "$f"); OGD=$(sed -n 4p "$f")
+  out="$SITO/$s.html"
+  {
+cat <<'EOF'
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+EOF
+printf '  <title>%s — IA alla mano</title>\n' "$TITOLO"
+printf '  <meta name="description" content="%s">\n' "$DESC"
+printf '  <link rel="canonical" href="https://littlehouse-ai.github.io/al-lavoro/%s.html">\n' "$s"
+cat <<'EOF'
+  <link rel="icon" href="../immagini/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('tema');if(t==='chiaro'||t==='scuro')document.documentElement.dataset.tema=t}catch(e){}</script>
+  <meta name="theme-color" content="#2f4f47" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#283a35" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../font/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="IA alla mano">
+EOF
+printf '  <meta property="og:title" content="%s">\n' "$OGT"
+printf '  <meta property="og:description" content="%s">\n' "$OGD"
+printf '  <meta property="og:url" content="https://littlehouse-ai.github.io/al-lavoro/%s.html">\n' "$s"
+cat <<'EOF'
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="../stile/stile.css">
+  <script src="../stile/pagina.js" defer></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="dentro">
+      <a class="marchio" href="../index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 15.5 16 8l8 7.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--carta)"/></svg>
+        IA alla mano
+      </a>
+      <nav class="menu" id="menu" aria-label="Pagine">
+        <a href="../index.html">Home</a>
+        <a href="index.html" aria-current="true">L'IA al lavoro</a>
+        <a href="../index.html#pagine">Tutte le pagine</a>
+      </nav>
+      <button class="tondo tema" type="button" aria-label="Cambia tema">
+        <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="tondo apri-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span class="righe"></span></button>
+    </div>
+  </header>
+
+  <main id="contenuto" class="lezione">
+
+    <aside class="laterale" aria-label="Lezioni della sezione">
+      <details class="laterale-box" open>
+        <summary>In questa pagina</summary>
+        <div class="laterale-elenco">
+          <p class="laterale-titolo"><a href="index.html">L'IA al lavoro</a></p>
+          <ol class="lezioni">
+EOF
+for j in "${!slugs[@]}"; do
+  if [ "$j" -eq "$i" ]; then
+    printf '            <li data-lezione="al-lavoro/%s">\n              <a href="%s.html" aria-current="page">%s</a>\n' "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
+    cat <<'EOF'
+              <ol class="paragrafi">
+                <li><a href="#in-breve">In breve</a></li>
+                <li><a href="#esempio">Un esempio guidato</a></li>
+                <li><a href="#come-funziona">Perché funziona</a></li>
+                <li><a href="#varianti">Tre situazioni tipiche</a></li>
+                <li><a href="#esercizi">Esercizi per casa</a></li>
+                <li><a href="#attenzione">Attenzione</a></li>
+                <li><a href="#hai-capito">Hai capito se…</a></li>
+              </ol>
+            </li>
+EOF
+  else
+    printf '            <li data-lezione="al-lavoro/%s"><a href="%s.html">%s</a></li>\n' "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
+  fi
+done
+cat <<'EOF'
+          </ol>
+        </div>
+      </details>
+    </aside>
+
+    <article>
+EOF
+tail -n +6 "$f"
+echo
+echo '      <nav class="avanti" aria-label="Lezioni vicine">'
+if [ "$i" -gt 0 ]; then
+  printf '        <a href="%s.html">← Lezione %d: %s</a>\n' "${slugs[$((i-1))]}" "$i" "${etichette[$((i-1))]}"
+else
+  echo '        <a href="index.html">← Tutte le lezioni della sezione</a>'
+fi
+if [ "$i" -lt $((n-1)) ]; then
+  printf '        <a href="%s.html">Lezione %d: %s →</a>\n' "${slugs[$((i+1))]}" "$((i+2))" "${etichette[$((i+1))]}"
+else
+  echo '        <a href="index.html">Fine della sezione: torna all'"'"'indice →</a>'
+fi
+cat <<'EOF'
+      </nav>
+    </article>
+  </main>
+
+  <footer class="piede">
+    <div class="dentro">
+      <p><strong>IA alla mano</strong> · aggiornato a dicembre 2026</p>
+      <p>Nessun tracciamento, nessun cookie, nessuna pubblicità. Il sito è aperto:
+        <a href="https://github.com/littlehouse-ai/littlehouse-ai.github.io">i testi sono su GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
+EOF
+  } > "$out"
+  echo "scritta $s.html"
+done
