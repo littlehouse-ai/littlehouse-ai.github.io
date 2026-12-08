@@ -43,6 +43,12 @@
   --rosso: #a8483d;
 
   --codice-sfondo: #fdfcfa;
+  --titolo: #2f5f55;
+  --accento-2: #c0754a;
+  --ricetta-sfondo: #efedf7;
+  --ricetta-bordo: #d6d1ea;
+  --ricetta-num: #5d5797;
+  --ricetta-num-testo: #ffffff;
   --chat-sfondo: #e8eef1;
   --chat-bordo: #c9d4da;
   --chat-testa: #44606d;
@@ -84,6 +90,12 @@
     --rosso: #e08a7e;
 
     --codice-sfondo: #171b1a;
+    --titolo: #a9d6c7;
+    --accento-2: #e3a37c;
+    --ricetta-sfondo: #272535;
+    --ricetta-bordo: #3b3852;
+    --ricetta-num: #b3acec;
+    --ricetta-num-testo: #1d1b2b;
     --chat-sfondo: #222b30;
     --chat-bordo: #36444b;
     --chat-testa: #31434c;
@@ -124,6 +136,12 @@
   --rosso: #e08a7e;
 
   --codice-sfondo: #171b1a;
+  --titolo: #a9d6c7;
+  --accento-2: #e3a37c;
+  --ricetta-sfondo: #272535;
+  --ricetta-bordo: #3b3852;
+  --ricetta-num: #b3acec;
+  --ricetta-num-testo: #1d1b2b;
   --chat-sfondo: #222b30;
   --chat-bordo: #36444b;
   --chat-testa: #31434c;
@@ -170,7 +188,7 @@ body {
 
 h1, h2, h3, h4 { line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
 h1 { font-size: clamp(1.7rem, 4.2vw, 2.1rem); font-weight: 750; margin: .4rem 0 .9rem; }
-h2 { font-size: clamp(1.35rem, 3.4vw, 1.6rem); margin: 3rem 0 .8rem; }
+h2 { font-size: clamp(1.35rem, 3.4vw, 1.6rem); margin: 3rem 0 .8rem; color: var(--titolo); }
 h3 { font-size: 1.2rem; margin: 1.8rem 0 .5rem; }
 
 p { margin: 0 0 1rem; text-wrap: pretty; }
@@ -411,7 +429,17 @@ a.scheda:hover h3 { color: var(--accento); }
 .indice ol { margin: 0 0 1rem; padding-left: 1.3rem; columns: 2 15rem; column-gap: 2rem; }
 .indice li { margin-bottom: .2rem; }
 
-.uso { border-top: 1px solid var(--linea); }
+/* Separatore tra paragrafi: linea sottile che comincia con un trattino terracotta */
+.uso { border-top: 1px solid var(--linea); position: relative; }
+.uso::before {
+  content: ""; position: absolute; left: 0; top: -2px; width: 3rem; height: 3px; border-radius: 2px;
+  background: var(--accento-2);
+}
+/* Titoli di paragrafo fuori dalle sezioni (home, indice della sezione): stesso trattino sopra */
+main.largo > h2::before, article > h2::before {
+  content: ""; display: block; width: 3rem; height: 3px; border-radius: 2px;
+  background: var(--accento-2); margin-bottom: .8rem;
+}
 .uso h2 { display: flex; gap: .7rem; align-items: baseline; }
 .uso h2 .num {
   flex: none; font-size: 1rem; color: var(--accento-forte); background: var(--accento-chiaro);
@@ -607,14 +635,17 @@ mark.aggiunto {
   list-style: none; padding: 0; margin: 1.2rem 0 1.6rem; counter-reset: ing;
 }
 .ricetta li {
-  counter-increment: ing; background: var(--superficie);
-  border: 1px solid var(--linea); border-radius: var(--raggio); padding: .9rem 1rem .8rem; font-size: 1rem;
+  counter-increment: ing; background: var(--ricetta-sfondo);
+  border: 1px solid var(--ricetta-bordo); border-radius: var(--raggio); padding: .9rem 1rem .8rem; font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(60, 50, 110, .07);
+  transition: transform .3s var(--dolce);
 }
+.ricetta li:hover { transform: translateY(-2px); }
 .ricetta li::before {
-  content: counter(ing); display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
-  background: var(--accento-chiaro); color: var(--accento-forte); font-weight: 750; margin-bottom: .4rem;
+  content: counter(ing); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--ricetta-num); color: var(--ricetta-num-testo); font-weight: 750; margin-bottom: .45rem;
 }
-.ricetta strong { display: block; }
+.ricetta strong { display: block; color: var(--ricetta-num); }
 .ricetta span { color: var(--tenue); font-size: .95rem; }
 
 .variante, .esercizio {
