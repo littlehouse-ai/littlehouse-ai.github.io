@@ -250,3 +250,28 @@ document.querySelectorAll('.domanda').forEach(function (domanda) {
     });
   });
 });
+
+// ---------- Glossario: filtra le voci mentre si scrive ----------
+(function () {
+  var campo = document.getElementById('cerca-voce');
+  if (!campo) return;
+  var voci = Array.prototype.slice.call(document.querySelectorAll('.termine'));
+  var lettere = Array.prototype.slice.call(document.querySelectorAll('.lettera'));
+  var vuoto = document.getElementById('nessuna-voce');
+  function semplice(s) {
+    s = s.toLowerCase();
+    return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s;
+  }
+  voci.forEach(function (v) { v.dataset.parola = semplice(v.querySelector('dt').textContent); });
+  campo.addEventListener('input', function () {
+    var cerca = semplice(campo.value.trim());
+    var trovate = 0;
+    voci.forEach(function (v) {
+      var si = !cerca || v.dataset.parola.indexOf(cerca) !== -1;
+      v.hidden = !si;
+      if (si) trovate++;
+    });
+    lettere.forEach(function (l) { l.hidden = !l.querySelector('.termine:not([hidden])'); });
+    if (vuoto) vuoto.hidden = trovate > 0;
+  });
+})();

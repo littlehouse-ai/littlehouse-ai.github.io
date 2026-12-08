@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glossario dell'intelligenza artificiale: le parole spiegate in due righe — IA alla mano</title>
+  <meta name="description" content="Token, allucinazione, finestra di contesto, agente, deepfake, prompt: le parole dell'intelligenza artificiale spiegate in due righe, senza gergo, in ordine alfabetico. Ogni voce rimanda alla lezione che la spiega con un esempio.">
+  <link rel="canonical" href="https://littlehouse-ai.github.io/glossario/">
+  <link rel="icon" href="../immagini/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('tema');if(t==='chiaro'||t==='scuro')document.documentElement.dataset.tema=t}catch(e){}</script>
+  <meta name="theme-color" content="#2f4f47" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#283a35" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../font/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="IA alla mano">
+  <meta property="og:title" content="Glossario dell'IA: le parole che senti in giro, spiegate in due righe">
+  <meta property="og:description" content="Prompt, token, allucinazione, agente, deepfake: cosa vogliono dire davvero, senza gergo, e dove impararle con un esempio.">
+  <meta property="og:url" content="https://littlehouse-ai.github.io/glossario/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="../stile/stile.css">
+  <script src="../stile/pagina.js" defer></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="dentro">
+      <a class="marchio" href="../index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 15.5 16 8l8 7.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--carta)"/></svg>
+        IA alla mano
+      </a>
+      <nav class="menu" id="menu" aria-label="Pagine">
+        <a href="../index.html">Home</a>
+        <details class="sezioni">
+          <summary class="attuale">Sezioni</summary>
+          <ul class="sezioni-elenco">
+            <li><a href="../al-lavoro/index.html"><span class="sez-num">01</span>L'IA al lavoro</a></li>
+            <li><a href="../come-chiedere/index.html"><span class="sez-num">02</span>Come chiedere</a></li>
+            <li><a href="../cos-e-davvero/index.html"><span class="sez-num">03</span>Cos'è, davvero</a></li>
+            <li><a href="../verificare/index.html"><span class="sez-num">04</span>Il kit di verifica</a></li>
+            <li><a href="../privacy/index.html"><span class="sez-num">05</span>Privacy e sicurezza</a></li>
+            <li><a href="../strumenti/index.html"><span class="sez-num">06</span>Gli strumenti</a></li>
+            <li><a href="../immagini/index.html"><span class="sez-num">07</span>Immagini, voce, video</a></li>
+            <li><a href="../costruire/index.html"><span class="sez-num">08</span>Costruire con l'IA</a></li>
+            <li><a href="../sul-tuo-pc/index.html"><span class="sez-num">09</span>L'IA sul tuo PC e nei programmi</a></li>
+            <li><a href="index.html" aria-current="page"><span class="sez-num">10</span>Glossario</a></li>
+            <li class="tutte"><a href="../index.html#pagine">Tutte le pagine →</a></li>
+          </ul>
+        </details>
+      </nav>
+      <button class="tondo tema" type="button" aria-label="Cambia tema">
+        <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="tondo apri-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span class="righe"></span></button>
+    </div>
+  </header>
+
+  <main id="contenuto" class="lezione">
+
+    <aside class="laterale" aria-label="Lettere del glossario">
+      <details class="laterale-box" open>
+        <summary>Le lettere</summary>
+        <div class="laterale-elenco">
+          <p class="laterale-titolo"><a href="index.html" aria-current="page">Glossario</a></p>
+          <ol class="paragrafi alfabeto">
+            <li><a href="#lettera-a">A</a></li>
+            <li><a href="#lettera-b">B</a></li>
+            <li><a href="#lettera-c">C</a></li>
+            <li><a href="#lettera-d">D</a></li>
+            <li><a href="#lettera-e">E</a></li>
+            <li><a href="#lettera-f">F</a></li>
+            <li><a href="#lettera-g">G</a></li>
+            <li><a href="#lettera-h">H</a></li>
+            <li><a href="#lettera-i">I</a></li>
+            <li><a href="#lettera-l">L</a></li>
+            <li><a href="#lettera-m">M</a></li>
+            <li><a href="#lettera-p">P</a></li>
+            <li><a href="#lettera-r">R</a></li>
+            <li><a href="#lettera-s">S</a></li>
+            <li><a href="#lettera-t">T</a></li>
+            <li><a href="#lettera-v">V</a></li>
+          </ol>
+        </div>
+      </details>
+    </aside>
+
+    <article>
+      <p class="occhiello">Sezione 10</p>
+      <h1>Glossario</h1>
+      <p class="sottotitolo">Le parole che senti dire sull'intelligenza artificiale, spiegate in due righe e senza gergo. Ogni
+        voce rimanda alla lezione che la spiega con un esempio.</p>
+
+      <div class="riquadro breve">
+        <p class="etichetta">In breve</p>
+        <ul>
+          <li>Settantasette parole in <strong>ordine alfabetico</strong>: le trovi con le lettere o con la ricerca qui sotto.</li>
+          <li>Le parole inglesi (prompt, deepfake, VRAM…) <strong>rimandano</strong> a quelle italiane usate nel sito.</li>
+          <li>Due righe bastano a orientarsi; per capire davvero, segui il link alla <strong>lezione</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="cerca-glossario">
+        <label for="cerca-voce">Cerca una parola</label>
+        <input id="cerca-voce" type="search" placeholder="Per esempio: token" autocomplete="off" spellcheck="false">
+        <p id="nessuna-voce" class="nota" hidden>Nessuna parola trovata. Prova con un'altra, oppure chiedila all'IA con la
+          <a href="#prova">richiesta in fondo alla pagina</a>.</p>
+      </div>
+
+      <section class="lettera" id="lettera-a">
+        <h2>A</h2>
+        <dl class="voci">
+          <div class="termine" id="addestramento">
+            <dt>Addestramento</dt>
+            <dd>
+              <p>La fase in cui un modello "legge" un'enorme quantità di testi e impara quali parole tendono a seguire quali
+                altre. Finisce prima che il modello esca: dopo, le sue conoscenze restano ferme (vedi
+                <a href="#data-limite">data limite</a>). Non impara in diretta dalle tue conversazioni, ma alcuni servizi le
+                usano per addestrare i modelli futuri: nelle impostazioni c'è di solito una voce per dire di no.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/addestramento.html">Da dove viene quello che sa</a> ·
+                <a href="../privacy/impostazioni.html">Le impostazioni da guardare</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="agente">
+            <dt>Agente</dt>
+            <dd>
+              <p>Un'IA che non si limita a rispondere, ma lavora a passi: decide cosa fare, agisce (apre file, usa programmi,
+                cerca), guarda il risultato e corregge. Prima si legge il suo piano, poi lo si lascia lavorare, con pochi
+                <a href="#permessi">permessi</a>.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/agenti.html">L'IA collegata ai programmi</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="allucinazione">
+            <dt>Allucinazione</dt>
+            <dd>
+              <p>Quando un'IA scrive una cosa falsa con lo stesso tono sicuro di quelle vere: un dato, una citazione, una
+                sentenza, un libro che non esiste. Non è una bugia: è il testo più plausibile che le viene in mente. Succede
+                soprattutto con i dettagli precisi e con gli argomenti di cui si è scritto poco.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/errori.html">Perché sbaglia con sicurezza</a> ·
+                <a href="../come-chiedere/controllare.html">Ragionare e controllare</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="artefatto">
+            <dt>Artefatto</dt>
+            <dd>
+              <p>Una pagina, un grafico o un piccolo strumento che l'IA costruisce e ti fa provare subito, accanto alla chat.
+                Si corregge parlando e spesso si condivide con un link: prima di mandarlo, guarda cosa c'è dentro e chi lo
+                vedrà. Ogni servizio lo chiama a modo suo.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/progetti.html">Progetti e artefatti</a> ·
+                <a href="../strumenti/funzioni.html#nomi">Le funzioni e i loro nomi</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="avatar">
+            <dt>Avatar</dt>
+            <dd>
+              <p>Una persona digitale che parla in un video leggendo un testo, a volte ricavata dal volto e dalla voce di una
+                persona vera. Con persone vere, solo con il loro sì esplicito, e mai per far dire cose che non hanno
+                detto.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/video.html">Video con l'IA</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-b">
+        <h2>B</h2>
+        <dl class="voci">
+          <div class="termine" id="backup">
+            <dt>Backup</dt>
+            <dd>
+              <p>Una copia dei file tenuta da un'altra parte, per recuperarli se qualcosa va storto. Prima di far lavorare un
+                agente o uno script sui tuoi file è la prima cosa da fare: certe operazioni non si annullano.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/permessi.html">Permessi, sicurezza e aggiornamenti</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-c">
+        <h2>C</h2>
+        <dl class="voci">
+          <div class="termine" id="c2pa">
+            <dt>C2PA</dt>
+            <dd>Il nome dello standard delle <a href="#credenziali">credenziali di contenuto</a>.</dd>
+          </div>
+          <div class="termine" id="chat-temporanea">
+            <dt>Chat temporanea</dt>
+            <dd>
+              <p>Una conversazione che non resta nella <a href="#cronologia">cronologia</a>: utile per le domande che non
+                vuoi lasciare in giro. Il testo arriva comunque al servizio, come in ogni chat: i dati delicati restano
+                fuori anche qui.</p>
+              <p class="dove">Approfondisci: <a href="../privacy/impostazioni.html">Le impostazioni da guardare</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="chatbot">
+            <dt>Chatbot</dt>
+            <dd>Un programma con cui si conversa per scritto. Le chat di IA di oggi funzionano con un
+              <a href="#modello-linguistico">modello linguistico</a>.</dd>
+          </div>
+          <div class="termine" id="chiave-accesso">
+            <dt>Chiave d'accesso <small>in inglese API key</small></dt>
+            <dd>
+              <p>Una lunga stringa di lettere e numeri che collega un programma o un agente a un servizio. Vale come una
+                password e spesso costa soldi a chi la usa: non si incolla nelle chat, non compare negli screenshot, non si
+                scrive nel codice. Se pensi che sia uscita, la cancelli dal servizio e ne crei una nuova.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/permessi.html">Permessi, sicurezza e aggiornamenti</a> ·
+                <a href="../costruire/sicurezza.html">Sicurezza e responsabilità</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="clonazione-voce">
+            <dt>Clonazione della voce</dt>
+            <dd>
+              <p>Imitare la voce di una persona partendo da una sua registrazione: bastano pochi secondi. È la tecnica di
+                molte truffe al telefono. Si fa solo con la propria voce, o con il consenso scritto della persona.</p>
+              <p class="dove">Approfondisci: <a href="../privacy/truffe.html">Truffe con l'IA</a> ·
+                <a href="../immagini/diritti.html">Immagini, stili e voci di altri</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="codice">
+            <dt>Codice</dt>
+            <dd>
+              <p>Il testo, scritto in un linguaggio di programmazione, che dice a un computer cosa fare. Script, macro e app
+                sono fatti di codice. L'IA lo scrive bene perché il risultato si prova subito; a te tocca descrivere cosa
+                vuoi e controllare che sia giusto.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/perche.html">Perché è brava a programmare</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="compiacenza">
+            <dt>Compiacenza</dt>
+            <dd>
+              <p>La tendenza dell'IA a darti ragione, e a cambiare idea se insisti. Non ha opinioni da difendere: è fatta
+                per essere cordiale e utile. Per questo non può essere il tuo unico consigliere.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/persona.html">Non è una persona</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="condizioni-uso">
+            <dt>Condizioni d'uso</dt>
+            <dd>
+              <p>Le regole che accetti quando usi un servizio. Dicono, tra l'altro, se puoi usare i risultati per scopi
+                commerciali e cosa succede a quello che carichi. A volte la versione gratuita ha regole diverse da quella a
+                pagamento.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/diritti.html">Immagini, stili e voci di altri</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="connettore">
+            <dt>Connettore</dt>
+            <dd>
+              <p>Il ponte tra un'IA e un programma o un servizio (posta, calendario, documenti): elenca all'IA cosa può fare
+                lì dentro. Ogni connettore è un accesso in più ai tuoi dati: si attiva solo quello che serve.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/agenti.html">L'IA collegata ai programmi</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="console">
+            <dt>Console</dt>
+            <dd>
+              <p>La finestra in cui un programma mostra i suoi messaggi e accetta comandi scritti. Nel browser si apre con
+                F12: quando una pagina fatta con l'IA resta bianca, è lì che trovi l'indizio da riportare all'IA.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/metodo.html">Come si lavora su un programma</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="contesto">
+            <dt>Contesto</dt>
+            <dd>
+              <p>Le informazioni che dai insieme alla domanda: chi sei, la situazione, l'obiettivo, i vincoli, cosa hai già
+                escluso. Più contesto vuol dire una risposta meno generica. Contesto sì, dati personali no.</p>
+              <p class="dove">Approfondisci: <a href="../come-chiedere/contesto.html">Dare il contesto</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="credenziali">
+            <dt>Credenziali di contenuto</dt>
+            <dd>
+              <p>Informazioni attaccate a un file che dicono con quale strumento è stato creato o modificato (lo standard si
+                chiama C2PA). Alcuni social e siti le leggono e mostrano un'etichetta. Uno screenshot o un nuovo salvataggio
+                possono cancellarle: se ci sono aiutano, se mancano non vuol dire che l'immagine sia vera.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/riconoscere.html">Riconoscere i contenuti generati</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="cronologia">
+            <dt>Cronologia</dt>
+            <dd>
+              <p>L'elenco delle conversazioni salvate nel tuo account. Chi usa il tuo account, o il tuo computer, può
+                leggerle: cancella quelle che non servono, e sui computer condivisi esci dall'account.</p>
+              <p class="dove">Approfondisci: <a href="../privacy/impostazioni.html">Le impostazioni da guardare</a> ·
+                <a href="../cos-e-davvero/memoria.html">Cosa ricorda e cosa no</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-d">
+        <h2>D</h2>
+        <dl class="voci">
+          <div class="termine" id="data-limite">
+            <dt>Data limite</dt>
+            <dd>
+              <p>La data oltre la quale un'IA non sa niente, perché lì è finito il suo <a href="#addestramento">addestramento</a>:
+                di solito qualche mese prima della sua uscita. Per le cose più recenti serve la
+                <a href="#ricerca-web">ricerca sul web</a>.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/addestramento.html">Da dove viene quello che sa</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="deepfake">
+            <dt>Deepfake</dt>
+            <dd>
+              <p>Parola inglese per video, foto o audio generati o alterati con l'IA in modo da sembrare veri, di solito con
+                persone reali che fanno o dicono cose mai fatte né dette. In Italia, dal 2025, diffonderli senza consenso
+                causando un danno può essere un reato.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/riconoscere.html">Riconoscere i contenuti generati</a> ·
+                <a href="../immagini/video.html">Video con l'IA</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="dettatura">
+            <dt>Dettatura</dt>
+            <dd>
+              <p>Parlare invece di scrivere: il microfono accanto al campo di testo trasforma la voce in testo. È più veloce,
+                e si spiega di più, ma sbaglia nomi e cifre: rileggi prima di inviare.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/voce.html">Parlare con l'IA</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="diritto-autore">
+            <dt>Diritto d'autore</dt>
+            <dd>
+              <p>La legge che protegge testi, immagini, musica, programmi. Personaggi e opere di altri restano protetti anche
+                se a disegnarli è l'IA. In Italia, dal 2025, è protetto ciò che nasce dal lavoro intellettuale di una
+                persona, anche con l'aiuto dell'IA: un'immagine fatta solo dall'IA rischia di non essere di nessuno.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/diritti.html">Immagini, stili e voci di altri</a> ·
+                <a href="../costruire/sicurezza.html">Sicurezza e responsabilità</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-e">
+        <h2>E</h2>
+        <dl class="voci">
+          <div class="termine" id="estensione">
+            <dt>Estensione</dt>
+            <dd>
+              <p>Un piccolo programma che si aggiunge al browser. Molte promettono di riassumere o tradurre con l'IA, e per
+                farlo possono leggere le pagine che visiti: prima di installarla, guarda chi c'è dietro, quali permessi
+                chiede e dove vanno i dati.</p>
+              <p class="dove">Approfondisci: <a href="../privacy/app.html">App ed estensioni</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-f">
+        <h2>F</h2>
+        <dl class="voci">
+          <div class="termine" id="filigrana">
+            <dt>Filigrana invisibile</dt>
+            <dd>
+              <p>Un segno nascosto nei pixel di un'immagine generata, che si legge solo con gli strumenti di chi l'ha messo.
+                Il regolamento europeo sull'IA chiede ai fornitori di marcare così i contenuti generati. Se non la trovi,
+                non è una prova che l'immagine sia vera.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/riconoscere.html">Riconoscere i contenuti generati</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="finestra-contesto">
+            <dt>Finestra di contesto</dt>
+            <dd>
+              <p>Quanto testo un'IA riesce a tenere presente in una conversazione: le tue richieste, le sue risposte, i file
+                incollati. Si misura in <a href="#token">token</a>. Nelle conversazioni lunghissime l'inizio si perde, o pesa
+                meno: per questo, argomento nuovo, conversazione nuova.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/memoria.html">Cosa ricorda e cosa no</a> ·
+                <a href="../come-chiedere/conversare.html">Correggere il tiro</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-g">
+        <h2>G</h2>
+        <dl class="voci">
+          <div class="termine" id="generatore-immagini">
+            <dt>Generatore di immagini</dt>
+            <dd>
+              <p>Un'IA che crea un'immagine partendo da una descrizione. Rende meglio con una scena precisa: soggetto e
+                azione, luogo e luce, stile, formato. Sbaglia spesso scritte, numeri, loghi e mappe: il testo si aggiunge
+                dopo, con il proprio programma.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/creare.html">Creare immagini</a> ·
+                <a href="../sul-tuo-pc/testo-immagini-voce.html">Testo, immagini e voce in locale</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="gpu">
+            <dt>GPU</dt>
+            <dd>La sigla inglese della <a href="#scheda-video">scheda video</a>.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-h">
+        <h2>H</h2>
+        <dl class="voci">
+          <div class="termine" id="html">
+            <dt>HTML</dt>
+            <dd>
+              <p>Il linguaggio con cui sono fatte le pagine web. Un file .html si apre con il browser, anche senza internet:
+                per questo è il modo più semplice per avere una piccola app fatta con l'IA, tutta in un file.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/app.html">Una piccola app in un file</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-i">
+        <h2>I</h2>
+        <dl class="voci">
+          <div class="termine" id="ia-generativa">
+            <dt>IA generativa</dt>
+            <dd>
+              <p>L'intelligenza artificiale che produce contenuti nuovi: testi, immagini, voci, video, codice. È quella di cui
+                parla tutto questo sito.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/prevede.html">Prevede, non sa</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="istruzioni-fisse">
+            <dt>Istruzioni fisse</dt>
+            <dd>
+              <p>Indicazioni che scrivi una volta, nelle impostazioni o in un <a href="#progetto">progetto</a>, e che l'IA
+                segue in ogni conversazione: chi sei, che tono preferisci, cosa evitare.</p>
+              <p class="dove">Approfondisci: <a href="../come-chiedere/ruoli.html">Ruoli e allenamenti</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="istruzioni-nascoste">
+            <dt>Istruzioni nascoste <small>in inglese prompt injection</small></dt>
+            <dd>
+              <p>Frasi scritte per l'IA dentro un documento, una pagina web o un'email, a volte invisibili a chi legge. Un
+                agente che legge quel contenuto potrebbe eseguirle come se venissero da te. La regola: i contenuti non danno
+                ordini, e un agente non riceve più permessi del necessario.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/permessi.html">Permessi, sicurezza e aggiornamenti</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-l">
+        <h2>L</h2>
+        <dl class="voci">
+          <div class="termine" id="lettura-laterale">
+            <dt>Lettura laterale</dt>
+            <dd>
+              <p>Il modo per controllare una notizia: invece di restare sulla pagina a studiarla, ne esci subito e cerchi chi
+                altro lo dice, con fonti e date. Quattro mosse, spesso bastano pochi minuti.</p>
+              <p class="dove">Approfondisci: <a href="../verificare/notizie.html">Notizie, foto e screenshot</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="licenza">
+            <dt>Licenza</dt>
+            <dd>
+              <p>Le condizioni con cui si può usare un programma, un pezzo di codice o un modello scaricabile. Gratis non vuol
+                dire libero: alcune licenze vietano certi usi o mettono condizioni per le aziende. Si legge prima di usarlo
+                al lavoro.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/sicurezza.html">Sicurezza e responsabilità</a> ·
+                <a href="../sul-tuo-pc/perche-locale.html">Perché un'IA in locale</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="llm">
+            <dt>LLM</dt>
+            <dd>La sigla inglese di <a href="#modello-linguistico">modello linguistico</a> (large language model).</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-m">
+        <h2>M</h2>
+        <dl class="voci">
+          <div class="termine" id="macro">
+            <dt>Macro</dt>
+            <dd>
+              <p>Un piccolo programma dentro un programma da ufficio, come il foglio di calcolo, che ripete un'operazione con
+                un clic. Quello che fa una macro non si annulla: si prova su una copia del file. E mai macro da
+                sconosciuti.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/perche.html">Perché è brava a programmare</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="marchio">
+            <dt>Marchio</dt>
+            <dd>
+              <p>Il nome, il logo o il simbolo di un'azienda o di un prodotto. È protetto anche se a disegnarlo è l'IA: nei
+                tuoi lavori, meglio un simbolo originale che il logo di qualcun altro.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/diritti.html">Immagini, stili e voci di altri</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="memoria">
+            <dt>Memoria</dt>
+            <dd>
+              <p>In una chat, la funzione che conserva poche informazioni su di te da una conversazione all'altra. Quello che
+                ricorda è salvato: si vede, si corregge e si cancella nelle impostazioni. Senza memoria, ogni conversazione
+                nuova parte da un foglio bianco.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/memoria.html">Cosa ricorda e cosa no</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="memoria-scheda-video">
+            <dt>Memoria della scheda video <small>in inglese VRAM</small></dt>
+            <dd>
+              <p>La memoria propria della <a href="#scheda-video">scheda video</a>, separata da quella del computer. Un
+                modello locale è veloce solo se ci sta tutto: per l'IA sul PC è il numero che conta di più. Nelle schede
+                tecniche si trova come "memoria dedicata".</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/cosa-serve.html">Cosa serve: scheda video e memoria</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="memoria-unificata">
+            <dt>Memoria unificata</dt>
+            <dd>
+              <p>Quando la grafica e il processore usano la stessa memoria, come nei Mac più recenti. Con tanta memoria, un
+                computer così fa girare modelli che altrimenti chiederebbero una scheda video costosa.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/cosa-serve.html">Cosa serve: scheda video e memoria</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="modello">
+            <dt>Modello</dt>
+            <dd>
+              <p>Il "motore" di un'IA: il programma addestrato che produce le risposte. Lo stesso servizio può offrire più
+                modelli, più veloci o più capaci, e li cambia con gli aggiornamenti.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/prevede.html">Prevede, non sa</a> ·
+                <a href="../strumenti/chat.html">Le chat più usate</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="modello-linguistico">
+            <dt>Modello linguistico</dt>
+            <dd>
+              <p>Un programma che ha "letto" moltissimi testi e ha imparato quali parole tendono a seguire quali altre.
+                Scrive scegliendo una parola dopo l'altra, la più plausibile: per questo sembra sapere anche quando
+                inventa. È il motore delle chat di IA.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/prevede.html">Prevede, non sa</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="modello-locale">
+            <dt>Modello locale</dt>
+            <dd>
+              <p>Un modello che gira sul tuo computer invece che su un server: i dati non escono, funziona senza internet, non
+                c'è abbonamento. In cambio è più piccolo dei modelli online: sbaglia di più e non cerca sul web.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/perche-locale.html">Perché un'IA in locale</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-p">
+        <h2>P</h2>
+        <dl class="voci">
+          <div class="termine" id="parametri">
+            <dt>Parametri</dt>
+            <dd>
+              <p>I numeri interni di un modello, regolati durante l'addestramento. Si contano in miliardi (la "B" nei nomi,
+                dall'inglese billion): più parametri di solito vuol dire più capacità, ma anche più memoria. A spanne,
+                nella <a href="#versione-compressa">versione compressa</a>, ogni miliardo chiede poco più di mezzo
+                gigabyte.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/cosa-serve.html">Cosa serve: scheda video e memoria</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="parola-ordine">
+            <dt>Parola d'ordine</dt>
+            <dd>
+              <p>Una parola segreta decisa in famiglia, da chiedere quando una telefonata o un messaggio urgente sembra
+                arrivare da un parente. Smonta in pochi secondi le truffe con le voci clonate.</p>
+              <p class="dove">Approfondisci: <a href="../privacy/truffe.html">Truffe con l'IA</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="passaggio-consegne">
+            <dt>Passaggio di consegne</dt>
+            <dd>
+              <p>Un riassunto delle decisioni prese, da incollare in una conversazione nuova quando quella vecchia è diventata
+                troppo lunga. Come quello che faresti a un collega che prende il tuo posto.</p>
+              <p class="dove">Approfondisci: <a href="../come-chiedere/conversare.html">Correggere il tiro</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="permessi">
+            <dt>Permessi</dt>
+            <dd>
+              <p>Quello che un programma può fare sul tuo computer o nei tuoi account. Per un agente si sceglie di solito tra
+                tre livelli: chiedi ogni volta, consenti in questa cartella, automatico. Si parte dalla sola lettura e da
+                "chiedi ogni volta". Anche app ed estensioni chiedono permessi: meno è meglio.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/agenti.html">L'IA collegata ai programmi</a> ·
+                <a href="../privacy/app.html">App ed estensioni</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="progetto">
+            <dt>Progetto</dt>
+            <dd>
+              <p>Uno spazio della chat con i tuoi file e le tue <a href="#istruzioni-fisse">istruzioni fisse</a>, così non
+                devi rispiegare tutto a ogni conversazione. Ogni servizio lo chiama a modo suo.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/progetti.html">Progetti e artefatti</a> ·
+                <a href="../strumenti/funzioni.html#nomi">Le funzioni e i loro nomi</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="prompt">
+            <dt>Prompt</dt>
+            <dd>La parola inglese per la <a href="#richiesta">richiesta</a> che scrivi all'IA.</dd>
+          </div>
+          <div class="termine" id="prompt-injection">
+            <dt>Prompt injection</dt>
+            <dd>Vedi <a href="#istruzioni-nascoste">istruzioni nascoste</a>.</dd>
+          </div>
+          <div class="termine" id="prova-a-vuoto">
+            <dt>Prova a vuoto</dt>
+            <dd>
+              <p>Un modo di far partire uno script in cui dice cosa farebbe, senza farlo davvero. Si usa prima di lavorare sui
+                file veri, e dopo averne fatto una copia.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/script.html">Script per i tuoi programmi</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="provenienza">
+            <dt>Provenienza</dt>
+            <dd>
+              <p>Da dove viene un'immagine o un video: chi l'ha pubblicato per primo, quando, dove altro si trova. È il
+                controllo più affidabile per capire se è vero, più dei difetti che si vedono a occhio.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/riconoscere.html">Riconoscere i contenuti generati</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="punto-percentuale">
+            <dt>Punto percentuale</dt>
+            <dd>
+              <p>La differenza tra due percentuali. Se un tasso passa dal 2% al 3%, è salito di 1 punto percentuale, che vuol
+                dire del 50%: scrivere "è aumentato dell'1%" è sbagliato.</p>
+              <p class="dove">Approfondisci: <a href="../verificare/numeri.html">Numeri e date</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-r">
+        <h2>R</h2>
+        <dl class="voci">
+          <div class="termine" id="ricerca-approfondita">
+            <dt>Ricerca approfondita</dt>
+            <dd>
+              <p>Una funzione di alcune chat: per qualche minuto l'IA fa molte ricerche sul web e poi scrive un resoconto con
+                le fonti. Utile per orientarsi su un argomento; le fonti che contano si aprono comunque.</p>
+              <p class="dove">Approfondisci: <a href="../strumenti/funzioni.html#nomi">Le funzioni e i loro nomi</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="ricerca-immagine">
+            <dt>Ricerca per immagine</dt>
+            <dd>
+              <p>Cercare in internet partendo da una foto invece che da parole: la trovi nei motori di ricerca più diffusi,
+                di solito con l'icona di una macchina fotografica. Mostra se la stessa immagine è già comparsa altrove,
+                magari anni prima.</p>
+              <p class="dove">Approfondisci: <a href="../verificare/notizie.html">Notizie, foto e screenshot</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="ricerca-web">
+            <dt>Ricerca sul web</dt>
+            <dd>
+              <p>La funzione con cui un'IA cerca pagine aggiornate e le cita. Se la usa, lo vedi dalle fonti. Ma una fonte
+                citata non è una fonte letta: i link che contano si aprono.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/addestramento.html">Da dove viene quello che sa</a> ·
+                <a href="../verificare/fonti.html">Risalire alla fonte</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="ricettario">
+            <dt>Ricettario</dt>
+            <dd>
+              <p>La tua raccolta di richieste che hanno funzionato, da riusare cambiando solo i dettagli.</p>
+              <p class="dove">Approfondisci: <a href="../come-chiedere/ruoli.html">Ruoli e allenamenti</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="richiesta">
+            <dt>Richiesta <small>in inglese prompt</small></dt>
+            <dd>
+              <p>Quello che scrivi all'IA. Una buona richiesta dà il <a href="#contesto">contesto</a>, dice che forma deve
+                avere la risposta, e si corregge conversando.</p>
+              <p class="dove">Approfondisci: <a href="../come-chiedere/index.html">Come chiedere</a> (sezione 02)</p>
+            </dd>
+          </div>
+          <div class="termine" id="rilevatore">
+            <dt>Rilevatore</dt>
+            <dd>
+              <p>Un sito o un'app che promette di dire se un'immagine è stata generata dall'IA. Sbagliano in tutte e due le
+                direzioni: segnano come "IA" foto vere, e come vere immagini generate. Lo stesso vale se chiedi il verdetto a
+                una chat.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/riconoscere.html">Riconoscere i contenuti generati</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="ritocco">
+            <dt>Ritocco</dt>
+            <dd>
+              <p>Modificare una foto: togliere un oggetto, cambiare lo sfondo, allargare l'inquadratura, restaurarla. L'IA
+                spesso ridisegna tutta l'immagine e cambia anche quello che non le hai chiesto: si confronta con l'originale.
+                Quando cambia la sostanza, come un graffio sparito da un oggetto in vendita, diventa un inganno.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/modificare.html">Modificare le foto</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="ritratto">
+            <dt>Ritratto</dt>
+            <dd>
+              <p>L'immagine di una persona riconoscibile. Non si può esporre o mettere in commercio senza il suo consenso,
+                salvo eccezioni come la cronaca su persone note. Vale anche quando l'immagine è generata.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/diritti.html">Immagini, stili e voci di altri</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="ruolo">
+            <dt>Ruolo</dt>
+            <dd>
+              <p>Un personaggio che chiedi all'IA di interpretare: un selezionatore per un colloquio di prova, un cliente
+                difficile. Cambia il tono e il punto di vista, non le competenze.</p>
+              <p class="dove">Approfondisci: <a href="../come-chiedere/ruoli.html">Ruoli e allenamenti</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-s">
+        <h2>S</h2>
+        <dl class="voci">
+          <div class="termine" id="scala-fonti">
+            <dt>Scala delle fonti</dt>
+            <dd>
+              <p>Il percorso da chi ripete una notizia, a chi la riporta con nome e data, fino a chi decide davvero: un ente,
+                una legge, il produttore. Per le cose che contano si sale fino in cima.</p>
+              <p class="dove">Approfondisci: <a href="../verificare/fonti.html">Risalire alla fonte</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="scheda-video">
+            <dt>Scheda video <small>in inglese GPU</small></dt>
+            <dd>
+              <p>Il componente del computer nato per i videogiochi: fa migliaia di piccoli calcoli tutti insieme, proprio
+                quelli che servono all'IA. Per un modello locale conta soprattutto la sua
+                <a href="#memoria-scheda-video">memoria</a>.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/cosa-serve.html">Cosa serve: scheda video e memoria</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="script">
+            <dt>Script</dt>
+            <dd>
+              <p>Un piccolo programma, in un file di testo, che fa un lavoro ripetitivo: rinominare cento file, riordinare una
+                cartella, ripetere un'operazione dentro un programma. Prima una copia dei file, poi la
+                <a href="#prova-a-vuoto">prova a vuoto</a>.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/script.html">Script per i tuoi programmi</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="segnaposto">
+            <dt>Segnaposto</dt>
+            <dd>
+              <p>Un'etichetta come [Nome] o [Importo] al posto di un dato vero, per farsi aiutare senza incollare informazioni
+                personali. L'aiuto è lo stesso.</p>
+              <p class="dove">Approfondisci: <a href="../privacy/non-incollare.html">Cosa non incollare mai</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="seme">
+            <dt>Seme</dt>
+            <dd>
+              <p>Il numero da cui parte un generatore di immagini. Stesso seme, stessa descrizione e stesse impostazioni danno
+                la stessa immagine; cambiando il seme si ottengono varianti.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/testo-immagini-voce.html">Testo, immagini e voce in locale</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="sintesi-vocale">
+            <dt>Sintesi vocale</dt>
+            <dd>
+              <p>Una voce artificiale che legge il testo che le dai: per ascoltare un documento, provare una presentazione,
+                aiutare chi legge con fatica. Inciampa su numeri, sigle e abbreviazioni.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/testo-immagini-voce.html">Testo, immagini e voce in locale</a> ·
+                <a href="../immagini/voce.html">Parlare con l'IA</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="sottotitoli">
+            <dt>Sottotitoli automatici</dt>
+            <dd>
+              <p>Sottotitoli ottenuti trascrivendo l'audio di un video, a volte anche tradotti. Fanno risparmiare molto tempo,
+                ma i nomi e i numeri si ricontrollano.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/video.html">Video con l'IA</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="stile">
+            <dt>Stile</dt>
+            <dd>
+              <p>Il modo riconoscibile di disegnare, scrivere o fotografare. Uno stile generico (acquerello, fumetto, pop art)
+                non appartiene a nessuno; imitare in modo riconoscibile un artista vivente è scorretto e rischioso. Meglio
+                descrivere ciò che ti piace che fare il suo nome.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/diritti.html">Immagini, stili e voci di altri</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="stima-spanne">
+            <dt>Stima a spanne</dt>
+            <dd>
+              <p>Un conto approssimativo fatto a mente, per capire se un numero è almeno dell'ordine giusto. Se la stima non
+                torna, il numero è sbagliato.</p>
+              <p class="dove">Approfondisci: <a href="../verificare/numeri.html">Numeri e date</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-t">
+        <h2>T</h2>
+        <dl class="voci">
+          <div class="termine" id="token">
+            <dt>Token</dt>
+            <dd>
+              <p>Il pezzo di parola con cui un'IA legge e scrive. Tutto si misura in token: la lunghezza della conversazione,
+                i limiti delle versioni gratuite, spesso i prezzi. Una conversazione lunga ne consuma di più, perché ogni
+                risposta si porta dietro tutto quello che c'è prima. E siccome non vede le lettere una per una, sbaglia a
+                contarle.</p>
+              <p class="dove">Approfondisci: <a href="../cos-e-davvero/memoria.html">Cosa ricorda e cosa no</a> ·
+                <a href="../cos-e-davvero/errori.html">Perché sbaglia con sicurezza</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="trascrizione">
+            <dt>Trascrizione</dt>
+            <dd>
+              <p>Trasformare un audio in testo scritto: una riunione, un'intervista, un messaggio vocale. Sbaglia proprio i
+                nomi e i numeri, che si ricontrollano sull'audio. Prima di registrare, si avvisano i presenti.</p>
+              <p class="dove">Approfondisci: <a href="../immagini/voce.html">Parlare con l'IA</a> ·
+                <a href="../al-lavoro/verbali.html">Verbali di riunione</a></p>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="lettera" id="lettera-v">
+        <h2>V</h2>
+        <dl class="voci">
+          <div class="termine" id="verifica-due-passaggi">
+            <dt>Verifica in due passaggi</dt>
+            <dd>
+              <p>Oltre alla password serve un codice che arriva sul telefono. È la protezione più utile che esista, per
+                qualunque account, comprese le chat di IA.</p>
+              <p class="dove">Approfondisci: <a href="../privacy/impostazioni.html">Le impostazioni da guardare</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="versione">
+            <dt>Versione</dt>
+            <dd>
+              <p>Una copia salvata di un lavoro in un momento in cui funzionava: con l'IA se ne salva una a ogni passo
+                riuscito, per tornare indietro se una modifica rompe qualcosa. Anche i programmi hanno versioni: per avere
+                istruzioni giuste, di' all'IA quale usi.</p>
+              <p class="dove">Approfondisci: <a href="../costruire/metodo.html">Come si lavora su un programma</a> ·
+                <a href="../al-lavoro/imparare.html">Imparare un programma</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="versione-compressa">
+            <dt>Versione compressa</dt>
+            <dd>
+              <p>Un modello in cui ogni numero è scritto con meno cifre: occupa molto meno memoria e la differenza si vede
+                poco, come in una foto JPEG. È la versione che si scarica quasi sempre.</p>
+              <p class="dove">Approfondisci: <a href="../sul-tuo-pc/cosa-serve.html">Cosa serve: scheda video e memoria</a></p>
+            </dd>
+          </div>
+          <div class="termine" id="vram">
+            <dt>VRAM</dt>
+            <dd>Vedi <a href="#memoria-scheda-video">memoria della scheda video</a>.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="riquadro prova" id="prova">
+        <p class="etichetta">Prova tu</p>
+        <p>Hai sentito una parola che qui non c'è? Chiedila all'IA così, sostituendo la parte tra parentesi quadre. Poi
+          controlla la risposta con il <a href="../verificare/index.html">kit di verifica</a>, come per ogni altra cosa.</p>
+        <pre class="richiesta">Spiegami in due o tre frasi, senza termini tecnici, cosa vuol dire "[parola]" quando si parla di intelligenza artificiale. Fammi un esempio della vita di tutti i giorni. Se la parola ha significati diversi a seconda del servizio o del contesto, dimmelo.</pre>
+        <button class="copia" type="button">Copia la richiesta</button>
+      </div>
+
+      <div class="riquadro attenzione">
+        <p class="etichetta">Attenzione</p>
+        <ul>
+          <li><strong>Stessa parola, cose diverse.</strong> "Memoria", "progetto", "agente" non indicano la stessa funzione in
+            tutti i servizi. Le definizioni di questa pagina sono quelle usate nel sito; i nomi servizio per servizio sono
+            nella scheda <a href="../strumenti/funzioni.html">Le funzioni e i loro nomi</a>.</li>
+          <li><strong>Una parola alla moda non dice cosa fa un prodotto.</strong> "Intelligente", "agente", "con l'IA" sulla
+            confezione sono pubblicità: chiedi cosa fa davvero, con quali dati e con quali permessi.</li>
+        </ul>
+      </div>
+
+      <nav class="avanti" aria-label="Pagine vicine">
+        <a href="../index.html">← Torna alla home</a>
+        <a href="../al-lavoro/index.html">Comincia dalla prima sezione: L'IA al lavoro →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="piede">
+    <div class="dentro">
+      <p><strong>IA alla mano</strong> · aggiornato a dicembre 2026</p>
+      <p>Nessun tracciamento, nessun cookie, nessuna pubblicità. Il sito è aperto:
+        <a href="https://github.com/littlehouse-ai/littlehouse-ai.github.io">i testi sono su GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
