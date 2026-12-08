@@ -110,7 +110,7 @@
 
 :root {
   --raggio: 14px;
-  --larghezza: 42rem;
+  --larghezza: calc(var(--largo) * .95); /* 95% della barra in alto */
   --largo: 62rem;
   --testo: "Atkinson Next", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
@@ -258,8 +258,6 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
 /* ---------- Impaginazione ---------- */
 
 main { max-width: var(--larghezza); margin: 0 auto; padding: 2.2rem 1.25rem 4rem; }
-main.largo { max-width: var(--largo); }
-main.largo > :not(.schede) { max-width: var(--larghezza); }
 
 .piede { border-top: 1px solid var(--linea); color: var(--tenue); font-size: .95rem; }
 .piede .dentro { max-width: var(--largo); margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
