@@ -62,6 +62,30 @@ document.documentElement.classList.add('js');
   });
 })();
 
+// ---------- Tendina "Sezioni" ----------
+// Sul telefono l'elenco è sempre aperto dentro il menu a hamburger; sullo schermo largo si chiude
+// cliccando fuori, scegliendo una voce o con Esc.
+(function () {
+  var tendina = document.querySelector('.sezioni');
+  if (!tendina) return;
+  var telefono = window.matchMedia('(max-width: 559px)');
+  function adatta() { tendina.open = telefono.matches; }
+  adatta();
+  telefono.addEventListener('change', adatta);
+  document.addEventListener('click', function (e) {
+    if (!telefono.matches && tendina.open && !tendina.contains(e.target)) tendina.open = false;
+  });
+  tendina.addEventListener('click', function (e) {
+    if (!telefono.matches && e.target.closest('a')) tendina.open = false;
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !telefono.matches && tendina.open) {
+      tendina.open = false;
+      tendina.querySelector('summary').focus();
+    }
+  });
+})();
+
 // ---------- Barra laterale delle lezioni ----------
 // Sullo schermo largo è sempre aperta; sul telefono è un menu "In questa pagina" chiuso.
 (function () {

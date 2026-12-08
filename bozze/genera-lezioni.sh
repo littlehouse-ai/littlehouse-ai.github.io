@@ -8,8 +8,8 @@
 # Escono in docs/<sezione>/<lezione>.html, SOVRASCRIVENDO le pagine che ci sono già.
 # L'indice della sezione (docs/<sezione>/index.html) si scrive a mano.
 #
-# Sezione nuova: aggiungi un caso qui sotto e una voce in SEZIONI_MENU (che finisce nel menu in alto delle pagine
-# generate: nelle pagine scritte a mano, home e indici, il link va aggiunto a mano).
+# Sezione nuova: aggiungi un caso qui sotto. Il menu in alto (tendina "Sezioni") lo scrive aggiorna-menu.sh, che
+# questo script richiama alla fine su tutte le pagine del sito: le sezioni stanno elencate lì.
 set -e
 sez="$1"
 case "$sez" in
@@ -31,27 +31,11 @@ case "$sez" in
   *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero"; exit 1 ;;
 esac
 
-# Voci del menu in alto, nell'ordine: cartella|nome
-SEZIONI_MENU=("al-lavoro|L'IA al lavoro" "come-chiedere|Come chiedere" "cos-e-davvero|Cos'è davvero")
-
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
 SITO="$RADICE/docs/$sez"
 FR="$RADICE/bozze/$sez"
 mkdir -p "$SITO"
 n=${#slugs[@]}
-
-menu() {
-  echo '        <a href="../index.html">Home</a>'
-  for voce in "${SEZIONI_MENU[@]}"; do
-    cartella=${voce%%|*}; nome=${voce#*|}
-    if [ "$cartella" = "$sez" ]; then
-      printf '        <a href="index.html" aria-current="true">%s</a>\n' "$nome"
-    else
-      printf '        <a href="../%s/index.html">%s</a>\n' "$cartella" "$nome"
-    fi
-  done
-  echo '        <a href="../index.html#pagine">Tutte le pagine</a>'
-}
 
 for i in "${!slugs[@]}"; do
   s=${slugs[$i]}
@@ -101,7 +85,6 @@ cat <<'EOF'
       </a>
       <nav class="menu" id="menu" aria-label="Pagine">
 EOF
-menu
 cat <<'EOF'
       </nav>
       <button class="tondo tema" type="button" aria-label="Cambia tema">
@@ -179,3 +162,6 @@ EOF
   } > "$out"
   echo "scritta $sez/$s.html"
 done
+
+# Menu in alto: lo scrive aggiorna-menu.sh, da un unico elenco, in tutte le pagine del sito
+bash "$RADICE/bozze/aggiorna-menu.sh"

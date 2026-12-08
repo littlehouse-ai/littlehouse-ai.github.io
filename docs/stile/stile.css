@@ -248,6 +248,45 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
 .menu a:hover::after, .menu a[aria-current]::after { transform: scaleX(1); }
 .menu a[aria-current] { color: var(--barra-testo); font-weight: 650; }
 
+/* Tendina "Sezioni": l'elenco lo scrive bozze/aggiorna-menu.sh. È un <details>: si apre anche senza JavaScript. */
+.sezioni { position: relative; }
+.sezioni > summary {
+  list-style: none; cursor: pointer; user-select: none;
+  color: var(--barra-tenue); font-weight: 500; padding: .45rem .7rem; border-radius: 999px;
+  transition: color .2s, background-color .25s var(--dolce);
+}
+.sezioni > summary::-webkit-details-marker { display: none; }
+.sezioni > summary::after {
+  content: ""; display: inline-block; width: .42em; height: .42em; margin-left: .5em;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-.18em) rotate(45deg); transition: transform .25s var(--dolce);
+}
+.sezioni[open] > summary::after { transform: translateY(.05em) rotate(-135deg); }
+.sezioni > summary:hover, .sezioni[open] > summary { color: var(--barra-testo); background: var(--barra-hover); }
+.sezioni > summary.attuale {
+  color: var(--barra-testo); font-weight: 650;
+  text-decoration: underline 2px var(--barra-accento); text-underline-offset: .4em;
+}
+.sezioni-elenco {
+  position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; min-width: 18rem;
+  list-style: none; margin: 0; padding: .4rem;
+  background: var(--superficie); color: var(--inchiostro);
+  border: 1px solid var(--linea); border-radius: var(--raggio); box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+}
+.sezioni[open] .sezioni-elenco { animation: .25s var(--dolce) both entra; }
+.menu .sezioni-elenco a, .sezioni-elenco .voce {
+  display: flex; align-items: baseline; gap: .6rem; padding: .45rem .7rem; border-radius: 8px;
+  color: var(--inchiostro); font-weight: 500;
+}
+.menu .sezioni-elenco a::after { display: none; }
+.menu .sezioni-elenco a:hover { background: var(--accento-chiaro); color: var(--accento-forte); }
+.menu .sezioni-elenco a[aria-current] { background: var(--accento-chiaro); color: var(--accento-forte); font-weight: 700; }
+.sez-num { min-width: 1.6em; font-weight: 750; color: var(--accento); font-variant-numeric: tabular-nums; }
+.sezioni-elenco .arrivo .voce, .sezioni-elenco .arrivo .sez-num { color: var(--tenue); }
+.sez-stato { margin-left: auto; padding-left: .8rem; font-size: .8rem; color: var(--tenue); }
+.sezioni-elenco .tutte { border-top: 1px solid var(--linea); margin-top: .3rem; padding-top: .3rem; }
+.menu .sezioni-elenco .tutte a { color: var(--accento-forte); font-weight: 650; }
+
 .tondo {
   display: inline-grid; place-items: center; flex: none;
   width: 2.5rem; height: 2.5rem; border-radius: 50%;
@@ -280,7 +319,7 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
 .apri-menu[aria-expanded="true"] .righe::before { transform: rotate(45deg); }
 .apri-menu[aria-expanded="true"] .righe::after { transform: rotate(-45deg); }
 
-@media (max-width: 959px) { /* sotto questa larghezza il menu diventa a tendina */
+@media (max-width: 559px) { /* telefono: menu a hamburger, con l'elenco delle sezioni già aperto dentro */
   .js .apri-menu { display: inline-grid; }
   .js .menu {
     position: absolute; left: 0; right: 0; top: 100%;
@@ -296,6 +335,17 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
   }
   .js .menu a { padding: .75rem .9rem; font-size: 1.1rem; }
   .js .menu a::after { left: .9rem; right: auto; width: 1.5rem; bottom: .45rem; }
+  .js .sezioni > summary { display: none; }
+  .js .sezioni-elenco {
+    position: static; min-width: 0; padding: 0; background: transparent; color: var(--barra-testo);
+    border: 0; border-top: 1px solid var(--barra-linea); border-radius: 0; box-shadow: none; animation: none;
+  }
+  .js .menu .sezioni-elenco a, .js .sezioni-elenco .voce { padding: .6rem .9rem; font-size: 1.05rem; color: var(--barra-tenue); }
+  .js .menu .sezioni-elenco a:hover, .js .menu .sezioni-elenco a[aria-current] { background: var(--barra-hover); color: var(--barra-testo); }
+  .js .sez-num, .js .sezioni-elenco .arrivo .sez-num { color: var(--barra-accento); }
+  .js .sezioni-elenco .arrivo .voce, .js .sez-stato { color: var(--barra-tenue); opacity: .7; }
+  .js .sezioni-elenco .tutte { border-top-color: var(--barra-linea); }
+  .js .menu .sezioni-elenco .tutte a { color: var(--barra-testo); }
   .menu { flex-wrap: wrap; }
 }
 
