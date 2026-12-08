@@ -49,6 +49,11 @@ case "$sez" in
     slugs=(salto agenti perche-locale cosa-serve testo-immagini-voce permessi)
     etichette=("Il salto dal browser al PC" "L'IA collegata ai programmi" "Perché un'IA in locale" "Cosa serve: scheda video e memoria" "Testo, immagini e voce in locale" "Permessi, sicurezza e aggiornamenti")
     ;;
+  immagini)
+    NOME="Immagini, voce, video"
+    slugs=(creare modificare voce video riconoscere diritti)
+    etichette=("Creare immagini" "Modificare le foto" "Parlare con l'IA" "Video con l'IA" "Riconoscere i contenuti generati" "Immagini, stili e voci di altri")
+    ;;
   strumenti)
     NOME="Gli strumenti"
     slugs=(chat funzioni sul-pc)
@@ -57,7 +62,7 @@ case "$sez" in
     PARAGRAFI_DAL_TESTO=1
     PAROLA="Scheda"
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|costruire|sul-tuo-pc|strumenti"; exit 1 ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|immagini|costruire|sul-tuo-pc|strumenti"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
