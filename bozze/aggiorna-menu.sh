@@ -15,7 +15,7 @@ SEZIONI=(
   "al-lavoro|01|L'IA al lavoro"
   "come-chiedere|02|Come chiedere"
   "cos-e-davvero|03|Cos'è, davvero"
-  "limiti|04|Limiti e verifiche"
+  "verificare|04|Il kit di verifica"
   "privacy|05|Privacy e sicurezza"
   "strumenti|06|Gli strumenti"
   "immagini|07|Immagini, voce, video"

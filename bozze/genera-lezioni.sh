@@ -33,7 +33,12 @@ case "$sez" in
     slugs=(non-incollare impostazioni azienda truffe app)
     etichette=("Cosa non incollare mai" "Le impostazioni da guardare" "In azienda" "Truffe con l'IA" "App ed estensioni")
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy"; exit 1 ;;
+  verificare)
+    NOME="Il kit di verifica"
+    slugs=(quanto fonti numeri notizie cose-serie)
+    etichette=("Quanto controllare" "Risalire alla fonte" "Numeri e date" "Notizie, foto e screenshot" "Salute, soldi e leggi")
+    ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
