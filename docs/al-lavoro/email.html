@@ -53,7 +53,7 @@
         <div class="laterale-elenco">
           <p class="laterale-titolo"><a href="index.html">L'IA al lavoro</a></p>
           <ol class="lezioni">
-            <li>
+            <li data-lezione="al-lavoro/email">
               <a href="email.html" aria-current="page">Scrivere email</a>
               <ol class="paragrafi">
                 <li><a href="#in-breve">In breve</a></li>
@@ -345,14 +345,18 @@ Tono amichevole, frasi brevi, massimo 6 righe. Chiudi con gli auguri.</pre>
       <!-- Hai capito se -->
       <section class="uso" id="hai-capito">
         <h2>Hai capito se…</h2>
-        <p>Spunta quello che ti senti di saper fare. Se manca qualcosa, torna all'esercizio che ne parla.</p>
-        <ul class="checklist">
+        <p>Spunta quello che ti senti di saper fare. Se manca qualcosa, torna all'esercizio che ne parla.
+          Il pallino della lezione, nella barra laterale, si riempie man mano.</p>
+        <ul class="checklist" data-lezione="al-lavoro/email">
           <li><label><input type="checkbox"><span>Sai elencare i cinque ingredienti di una buona richiesta: chi sei, a chi scrivi, cosa è successo, cosa vuoi ottenere, tono e lunghezza.</span></label></li>
           <li><label><input type="checkbox"><span>Sai chiedere una modifica senza ricominciare la conversazione da capo.</span></label></li>
           <li><label><input type="checkbox"><span>Prima di incollare una mail, togli i dati personali.</span></label></li>
           <li><label><input type="checkbox"><span>Prima di inviare, controlli date, cifre e promesse.</span></label></li>
           <li><label><input type="checkbox"><span>Sai chiedere all'IA di farti domande invece di indovinare.</span></label></li>
         </ul>
+        <p class="nota esito-checklist"><span class="conteggio"></span>
+          Le spunte restano salvate solo in questo browser: niente account, nessun dato inviato.
+          <button class="azzera" type="button">Togli tutte le spunte</button></p>
       </section>
 
       <nav class="avanti" aria-label="Lezioni vicine">

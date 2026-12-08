@@ -498,6 +498,32 @@ a.scheda:hover h3 { color: var(--accento); }
 .lezioni > li > a[aria-current="page"] { background: var(--accento-chiaro); color: var(--accento-forte); font-weight: 700; }
 .lezioni > li > a[aria-current="page"]::before { background: var(--accento); color: var(--su-accento); }
 .lezioni > li > span { color: var(--tenue); }
+
+/* Progressi: il pallino si riempie come un anello con le spunte di "Hai capito se…", verde pieno a lezione completata */
+.lezioni > li[data-stato="corso"] > a::before {
+  background:
+    radial-gradient(closest-side, var(--carta) 68%, transparent 71%),
+    conic-gradient(var(--prova-bordo) calc(var(--avanz, 0) * 1%), var(--linea) 0);
+  color: var(--inchiostro);
+}
+.lezioni > li[data-stato="fatto"] > a::before {
+  content: "✓"; background: var(--prova-bordo); color: var(--su-accento);
+  animation: .45s var(--dolce) both pallino;
+}
+@keyframes pallino { 0% { transform: scale(.6); } 60% { transform: scale(1.15); } 100% { transform: none; } }
+
+.progresso { font-size: .9rem; font-weight: 700; margin: -.3rem 0 .8rem; color: var(--tenue); }
+.progresso:empty { display: none; }
+.progresso[data-stato="corso"] { color: var(--attenzione-bordo); }
+.progresso[data-stato="fatto"] { color: var(--prova-bordo); }
+
+.esito-checklist .conteggio { font-weight: 700; color: var(--prova-bordo); }
+.azzera { display: none; }
+.js .azzera:not([hidden]) { display: inline; }
+.azzera {
+  font: inherit; font-size: .9rem; color: var(--accento); background: none; border: 0; padding: 0;
+  margin-left: .3rem; text-decoration: underline; text-underline-offset: .18em; cursor: pointer;
+}
 .lezioni small { margin-left: auto; align-self: center; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; opacity: .8; }
 
 .paragrafi {

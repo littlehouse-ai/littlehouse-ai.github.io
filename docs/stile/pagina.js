@@ -99,6 +99,64 @@ document.documentElement.classList.add('js');
   aggiorna();
 })();
 
+// ---------- Progressi: spunte di "Hai capito se…" ----------
+// Salvate solo nel browser (localStorage), per lezione: { "al-lavoro/email": { s: [0, 2], t: 5 } }.
+// Il pallino della lezione nella barra laterale e la scheda nell'indice mostrano a che punto sei.
+(function () {
+  var CHIAVE = 'ia-alla-mano-progressi';
+  function leggi() { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch (e) { return {}; } }
+  function scrivi(dati) { try { localStorage.setItem(CHIAVE, JSON.stringify(dati)); } catch (e) {} }
+
+  function aggiornaIndicatori() {
+    var dati = leggi();
+    document.querySelectorAll('[data-lezione]:not(.checklist)').forEach(function (el) {
+      var p = dati[el.dataset.lezione];
+      var fatte = p && p.s ? p.s.length : 0;
+      var totale = p && p.t ? p.t : 0;
+      var stato = !fatte ? 'vuoto' : (fatte >= totale ? 'fatto' : 'corso');
+      el.dataset.stato = stato;
+      el.style.setProperty('--avanz', totale ? Math.round(fatte / totale * 100) : 0);
+      if (el.classList.contains('progresso')) {
+        el.textContent = stato === 'fatto' ? '✓ Completata'
+          : stato === 'corso' ? 'Hai spuntato ' + fatte + ' su ' + totale : '';
+      }
+    });
+  }
+
+  var lista = document.querySelector('.checklist[data-lezione]');
+  if (lista) {
+    var id = lista.dataset.lezione;
+    var caselle = lista.querySelectorAll('input[type="checkbox"]');
+    var conteggio = document.querySelector('.esito-checklist .conteggio');
+    var azzera = document.querySelector('.esito-checklist .azzera');
+    var salvate = (leggi()[id] || {}).s || [];
+    caselle.forEach(function (c, i) { c.checked = salvate.indexOf(i) !== -1; });
+
+    var salva = function () {
+      var dati = leggi();
+      var s = [];
+      caselle.forEach(function (c, i) { if (c.checked) s.push(i); });
+      if (s.length) dati[id] = { s: s, t: caselle.length }; else delete dati[id];
+      scrivi(dati);
+      if (conteggio) {
+        conteggio.textContent = s.length === caselle.length ? 'Lezione completata ✓'
+          : s.length ? s.length + ' su ' + caselle.length + '.' : '';
+      }
+      if (azzera) azzera.hidden = !s.length;
+      aggiornaIndicatori();
+    };
+    caselle.forEach(function (c) { c.addEventListener('change', salva); });
+    if (azzera) azzera.addEventListener('click', function () {
+      caselle.forEach(function (c) { c.checked = false; });
+      salva();
+    });
+    salva();
+  }
+  aggiornaIndicatori();
+  // Se le spunte cambiano in un'altra scheda del browser, aggiorna anche qui
+  window.addEventListener('storage', function (e) { if (e.key === CHIAVE) aggiornaIndicatori(); });
+})();
+
 // ---------- Pulsanti "Copia la richiesta" ----------
 function seleziona(elemento) {
   var intervallo = document.createRange();
