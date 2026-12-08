@@ -191,9 +191,9 @@ Get-ChildItem *.jpg | Sort-Object LastWriteTime | ForEach-Object {
         </ol>
 
         <h3>Un esempio in Blender</h3>
-        <p>Blender, il programma gratuito di modellazione 3D, ha una console in cui si scrivono comandi in Python. Con
-          questo codice, cinquanta copie dell'oggetto selezionato si dispongono in cerchio, come le sedie attorno a un
-          tavolo rotondo, ognuna girata verso il centro:</p>
+        <p>Blender, il programma gratuito di modellazione 3D, accetta comandi scritti in Python. Con questo codice,
+          cinquanta copie dell'oggetto selezionato si dispongono in cerchio, come le sedie attorno a un tavolo rotondo,
+          ognuna ruotata secondo il suo posto nel cerchio; l'originale resta dov'era:</p>
 <pre class="formula">import bpy, math
 obj = bpy.context.active_object
 for i in range(50):
@@ -202,8 +202,10 @@ for i in range(50):
     copia.location = (10 * math.cos(angolo), 10 * math.sin(angolo), 0)
     copia.rotation_euler[2] = angolo
     bpy.context.collection.objects.link(copia)</pre>
-        <p>Si apre l'area di lavoro "Scripting", si incolla nell'editor di testo e si preme "Esegui script". A mano, con il
-          mouse, sarebbe un'ora di lavoro di precisione.</p>
+        <p>Si apre l'area di lavoro "Scripting", si crea un nuovo testo, si incolla e si preme "Esegui script". A mano, con
+          il mouse, sarebbe un'ora di lavoro di precisione. Se le sedie guardano tutte di lato invece che verso il tavolo,
+          non è un errore grave: dipende da come è stato disegnato l'oggetto. Lo dici all'IA, e lei aggiunge un quarto di
+          giro.</p>
 
         <h3>Un esempio in Inkscape</h3>
         <p>Inkscape, il programma gratuito di grafica vettoriale, salva i disegni in formato <strong>SVG</strong>, che è
@@ -256,8 +258,9 @@ for i in range(50):
             <summary>Cosa è normale aspettarsi</summary>
             <div class="dentro">
               <p>Con <code>-WhatIf</code> PowerShell scrive una riga per file e non tocca niente: la cartella resta com'era. Se
-                compare un messaggio rosso, copialo all'IA. Spesso è un avviso di Windows sull'esecuzione degli script: l'IA
-                ti dirà se e come autorizzarla, solo per quella finestra.</p>
+                compare un messaggio rosso, copialo all'IA. Se invece hai salvato lo script in un file <code>.ps1</code>,
+                Windows può bloccarlo con un avviso sull'esecuzione degli script: incollarlo nella finestra, come
+                nell'esempio, evita il problema.</p>
             </div>
           </details>
         </div>
