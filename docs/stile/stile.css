@@ -25,7 +25,7 @@
   color-scheme: light;
   --carta: #f5f3ee;
   --carta-2: #ebe8e0;
-  --superficie: #fbfaf7;
+  --superficie: #fffefc;
   --inchiostro: #2c3331;
   --tenue: #5e6865;
   --linea: #dcd8ce;
@@ -43,6 +43,12 @@
   --rosso: #a8483d;
 
   --codice-sfondo: #fdfcfa;
+  --chat-sfondo: #e8eef1;
+  --chat-bordo: #c9d4da;
+  --chat-testa: #44606d;
+  --chat-testa-testo: #eef3f5;
+  --fumetto-ia: #ffffff;
+  --fumetto-tu: #d3e8de;
   --barra: #2f4f47;            /* barra in alto: verde salvia profondo, per staccare dal testo */
   --barra-testo: #f3f1ea;
   --barra-tenue: #c9d6d0;
@@ -78,6 +84,12 @@
     --rosso: #e08a7e;
 
     --codice-sfondo: #171b1a;
+    --chat-sfondo: #222b30;
+    --chat-bordo: #36444b;
+    --chat-testa: #31434c;
+    --chat-testa-testo: #d8e2e6;
+    --fumetto-ia: #2b353a;
+    --fumetto-tu: #2a4339;
     --barra: #283a35;
     --barra-testo: #e6e2d9;
     --barra-tenue: #a9b8b2;
@@ -112,6 +124,12 @@
   --rosso: #e08a7e;
 
   --codice-sfondo: #171b1a;
+  --chat-sfondo: #222b30;
+  --chat-bordo: #36444b;
+  --chat-testa: #31434c;
+  --chat-testa-testo: #d8e2e6;
+  --fumetto-ia: #2b353a;
+  --fumetto-tu: #2a4339;
   --barra: #283a35;
   --barra-testo: #e6e2d9;
   --barra-tenue: #a9b8b2;
@@ -543,26 +561,33 @@ a.scheda:hover h3 { color: var(--accento); }
 
 /* ---------- Conversazioni finte (esempi) ---------- */
 
+/* Finestra di chat: sfondo grigio-azzurro e intestazione scura, per distinguerla dal testo della pagina */
 .chat {
-  margin: 1.4rem 0 .9rem; border: 1px solid var(--linea); border-radius: var(--raggio);
-  background: var(--superficie); overflow: hidden; box-shadow: var(--ombra);
+  margin: 1.6rem 0 .9rem; border: 1px solid var(--chat-bordo); border-radius: var(--raggio);
+  background: var(--chat-sfondo); overflow: hidden;
+  box-shadow: 0 2px 6px rgba(20, 35, 45, .06), 0 10px 28px rgba(20, 35, 45, .10);
 }
 .chat figcaption {
-  display: flex; align-items: center; gap: .5rem; padding: .55rem 1rem;
-  border-bottom: 1px solid var(--linea); background: var(--carta-2);
-  font-size: .85rem; font-weight: 700; color: var(--tenue); letter-spacing: .03em;
+  display: flex; align-items: center; gap: .5rem; padding: .6rem 1rem;
+  background: var(--chat-testa); color: var(--chat-testa-testo);
+  font-size: .85rem; font-weight: 700; letter-spacing: .03em;
 }
 .chat figcaption::before {
   content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; margin-right: 2.1rem;
-  background: var(--accento); box-shadow: 1rem 0 0 var(--linea), 2rem 0 0 var(--linea);
+  background: var(--chat-testa-testo);
+  box-shadow: 1rem 0 0 color-mix(in srgb, var(--chat-testa-testo) 45%, transparent),
+              2rem 0 0 color-mix(in srgb, var(--chat-testa-testo) 25%, transparent);
 }
 .chat-corpo { padding: 1rem; display: flex; flex-direction: column; gap: .8rem; }
 .fumetto { max-width: 88%; padding: .7rem 1rem; border-radius: 16px; font-size: 1rem; line-height: 1.6; }
 .fumetto p { margin: 0 0 .6rem; }
 .fumetto p:last-child { margin-bottom: 0; }
 .fumetto .chi { display: block; font-size: .72rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .25rem; opacity: .75; }
-.fumetto.tu { align-self: flex-end; background: var(--accento-chiaro); border-bottom-right-radius: 4px; }
-.fumetto.ia { align-self: flex-start; background: var(--carta); border: 1px solid var(--linea); border-bottom-left-radius: 4px; }
+.fumetto.tu { align-self: flex-end; background: var(--fumetto-tu); border-bottom-right-radius: 4px; }
+.fumetto.ia {
+  align-self: flex-start; background: var(--fumetto-ia); border: 1px solid var(--chat-bordo); border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 2px rgba(20, 35, 45, .05);
+}
 mark.aggiunto {
   background: color-mix(in srgb, var(--attenzione-bordo) 24%, transparent); color: inherit;
   padding: 0 .15em; border-radius: 3px;
@@ -596,7 +621,11 @@ mark.aggiunto {
   border: 1px solid var(--linea); border-radius: var(--raggio); background: var(--superficie);
   padding: 1.1rem 1.25rem .4rem; margin: 1.2rem 0;
 }
-.esercizio { box-shadow: var(--ombra); }
+.variante { border-left: 5px solid var(--accento); }
+.esercizio { box-shadow: var(--ombra); border-top: 5px solid var(--linea); }
+.esercizio:has(.livello.facile) { border-top-color: var(--prova-bordo); }
+.esercizio:has(.livello.medio) { border-top-color: var(--breve-bordo); }
+.esercizio:has(.livello.sfida) { border-top-color: var(--attenzione-bordo); }
 .variante h3, .esercizio h3 { margin: 0 0 .5rem; }
 .esercizio h3 { margin-top: .5rem; }
 .esercizio h4 { margin: 1rem 0 .3rem; font-size: 1rem; }
