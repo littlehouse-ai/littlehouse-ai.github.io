@@ -23,11 +23,16 @@ case "$sez" in
     slugs=(contesto forma conversare controllare ruoli)
     etichette=("Dare il contesto" "Chiedere la forma giusta" "Correggere il tiro" "Ragionare e controllare" "Ruoli e allenamenti")
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere"; exit 1 ;;
+  cos-e-davvero)
+    NOME="Cos'è, davvero"
+    slugs=(prevede addestramento memoria errori persona)
+    etichette=("Prevede, non sa" "Da dove viene quello che sa" "Cosa ricorda e cosa no" "Perché sbaglia con sicurezza" "Non è una persona")
+    ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero"; exit 1 ;;
 esac
 
 # Voci del menu in alto, nell'ordine: cartella|nome
-SEZIONI_MENU=("al-lavoro|L'IA al lavoro" "come-chiedere|Come chiedere")
+SEZIONI_MENU=("al-lavoro|L'IA al lavoro" "come-chiedere|Come chiedere" "cos-e-davvero|Cos'è davvero")
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
 SITO="$RADICE/docs/$sez"

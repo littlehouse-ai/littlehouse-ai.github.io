@@ -189,6 +189,24 @@ document.querySelectorAll('.copia').forEach(function (pulsante) {
   });
 });
 
+// ---------- Gioco "indovina la parola successiva" ----------
+// Ogni turno si apre dopo aver risposto al precedente; scegliendo una parola compaiono le probabilità.
+document.querySelectorAll('.gioco').forEach(function (gioco) {
+  var turni = gioco.querySelectorAll('.turno');
+  if (turni.length) turni[0].classList.add('aperto');
+  turni.forEach(function (turno, i) {
+    var opzioni = turno.querySelectorAll('.opzione');
+    opzioni.forEach(function (opzione) {
+      opzione.addEventListener('click', function () {
+        opzioni.forEach(function (o) { o.disabled = true; });
+        opzione.classList.add('scelta');
+        turno.classList.add('svelato');
+        if (turni[i + 1]) turni[i + 1].classList.add('aperto');
+      });
+    });
+  });
+});
+
 // ---------- Quiz vero/falso ----------
 document.querySelectorAll('.domanda').forEach(function (domanda) {
   var giusta = domanda.dataset.giusta; // "vero" oppure "falso"

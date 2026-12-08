@@ -280,7 +280,7 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
 .apri-menu[aria-expanded="true"] .righe::before { transform: rotate(45deg); }
 .apri-menu[aria-expanded="true"] .righe::after { transform: rotate(-45deg); }
 
-@media (max-width: 859px) { /* sotto questa larghezza il menu diventa a tendina */
+@media (max-width: 959px) { /* sotto questa larghezza il menu diventa a tendina */
   .js .apri-menu { display: inline-grid; }
   .js .menu {
     position: absolute; left: 0; right: 0; top: 100%;
