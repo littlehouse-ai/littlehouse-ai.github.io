@@ -270,8 +270,12 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
 .sezioni-elenco {
   position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; min-width: 18rem;
   list-style: none; margin: 0; padding: .4rem;
-  background: var(--superficie); color: var(--inchiostro);
-  border: 1px solid var(--linea); border-radius: var(--raggio); box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+  background: var(--superficie); /* per i browser senza color-mix */
+  background: color-mix(in srgb, var(--accento-chiaro) 55%, var(--superficie)); /* salvia leggero, diverso dalla pagina */
+  color: var(--inchiostro);
+  border: 1px solid color-mix(in srgb, var(--accento) 35%, var(--linea)); border-top: 3px solid var(--accento);
+  border-radius: var(--raggio);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08), 0 16px 36px rgba(0, 0, 0, .22);
 }
 .sezioni[open] .sezioni-elenco { animation: .25s var(--dolce) both entra; }
 .menu .sezioni-elenco a, .sezioni-elenco .voce {
@@ -280,7 +284,7 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
 }
 .menu .sezioni-elenco a::after { display: none; }
 .menu .sezioni-elenco a:hover { background: var(--accento-chiaro); color: var(--accento-forte); }
-.menu .sezioni-elenco a[aria-current] { background: var(--accento-chiaro); color: var(--accento-forte); font-weight: 700; }
+.menu .sezioni-elenco a[aria-current] { background: var(--accento-chiaro); color: var(--accento-forte); font-weight: 700; box-shadow: inset 3px 0 0 var(--accento); }
 .sez-num { min-width: 1.6em; font-weight: 750; color: var(--accento); font-variant-numeric: tabular-nums; }
 .sezioni-elenco .arrivo .voce, .sezioni-elenco .arrivo .sez-num { color: var(--tenue); }
 .sez-stato { margin-left: auto; padding-left: .8rem; font-size: .8rem; color: var(--tenue); }
