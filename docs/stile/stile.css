@@ -600,11 +600,19 @@ main.largo > h2::before, article > h2::before {
   background: var(--chat-testa); color: var(--chat-testa-testo);
   font-size: .85rem; font-weight: 700; letter-spacing: .03em;
 }
+/* Tre pallini = a che passo dell'esempio sei: data-passo="1" ne accende uno, "2" due, "3" tre */
+.chat {
+  --pieno: var(--barra-accento);
+  --vuoto: color-mix(in srgb, var(--chat-testa-testo) 22%, transparent);
+  --p1: var(--vuoto); --p2: var(--vuoto); --p3: var(--vuoto);
+}
+.chat[data-passo="1"] { --p1: var(--pieno); }
+.chat[data-passo="2"] { --p1: var(--pieno); --p2: var(--pieno); }
+.chat[data-passo="3"] { --p1: var(--pieno); --p2: var(--pieno); --p3: var(--pieno); }
 .chat figcaption::before {
   content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%; margin-right: 2.1rem;
-  background: var(--chat-testa-testo);
-  box-shadow: 1rem 0 0 color-mix(in srgb, var(--chat-testa-testo) 45%, transparent),
-              2rem 0 0 color-mix(in srgb, var(--chat-testa-testo) 25%, transparent);
+  background: var(--p1);
+  box-shadow: 1rem 0 0 var(--p2), 2rem 0 0 var(--p3);
 }
 .chat-corpo { padding: 1rem; display: flex; flex-direction: column; gap: .8rem; }
 .fumetto { max-width: 88%; padding: .7rem 1rem; border-radius: 16px; font-size: 1rem; line-height: 1.6; }
