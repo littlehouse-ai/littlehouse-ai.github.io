@@ -62,6 +62,43 @@ document.documentElement.classList.add('js');
   });
 })();
 
+// ---------- Barra laterale delle lezioni ----------
+// Sullo schermo largo è sempre aperta; sul telefono è un menu "In questa pagina" chiuso.
+(function () {
+  var box = document.querySelector('.laterale-box');
+  if (!box) return;
+  var largo = window.matchMedia('(min-width: 960px)');
+  function adatta() { box.open = largo.matches; }
+  adatta();
+  largo.addEventListener('change', adatta);
+  box.addEventListener('click', function (e) {
+    if (!largo.matches && e.target.closest('a')) box.open = false;
+  });
+})();
+
+// Evidenzia nella barra laterale il paragrafo che si sta leggendo
+(function () {
+  var voci = [];
+  document.querySelectorAll('.paragrafi a[href^="#"]').forEach(function (a) {
+    var sezione = document.getElementById(a.getAttribute('href').slice(1));
+    if (sezione) voci.push({ link: a, sezione: sezione });
+  });
+  if (!voci.length) return;
+  var inAttesa = false;
+  function aggiorna() {
+    inAttesa = false;
+    var attiva = voci[0];
+    var soglia = window.innerHeight * 0.3;
+    voci.forEach(function (v) { if (v.sezione.getBoundingClientRect().top < soglia) attiva = v; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) attiva = voci[voci.length - 1];
+    voci.forEach(function (v) { v.link.classList.toggle('attivo', v === attiva); });
+  }
+  window.addEventListener('scroll', function () {
+    if (!inAttesa) { inAttesa = true; requestAnimationFrame(aggiorna); }
+  }, { passive: true });
+  aggiorna();
+})();
+
 // ---------- Pulsanti "Copia la richiesta" ----------
 function seleziona(elemento) {
   var intervallo = document.createRange();
@@ -74,7 +111,8 @@ function seleziona(elemento) {
 document.querySelectorAll('.copia').forEach(function (pulsante) {
   var testoOriginale = pulsante.textContent;
   pulsante.addEventListener('click', function () {
-    var blocco = pulsante.parentElement.querySelector('.richiesta');
+    var blocco = pulsante.previousElementSibling;
+    if (!blocco || !blocco.classList.contains('richiesta')) blocco = pulsante.parentElement.querySelector('.richiesta');
     if (!blocco) return;
     var testo = blocco.innerText.trim();
     var fatto = function (messaggio) {
