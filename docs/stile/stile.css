@@ -618,6 +618,12 @@ main.largo > h2::before, article > h2::before {
 .fumetto { max-width: 88%; padding: .7rem 1rem; border-radius: 16px; font-size: 1rem; line-height: 1.6; }
 .fumetto p { margin: 0 0 .6rem; }
 .fumetto p:last-child { margin-bottom: 0; }
+.fumetto ul, .fumetto ol { margin: 0 0 .6rem; padding-left: 1.3rem; }
+.fumetto li { margin-bottom: .2rem; }
+.fumetto table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: .2rem 0 .7rem; }
+.fumetto th, .fumetto td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--chat-bordo); vertical-align: top; }
+.fumetto th { font-weight: 700; }
+.fumetto code { white-space: normal; overflow-wrap: anywhere; }
 .fumetto .chi { display: block; font-size: .72rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .25rem; opacity: .75; }
 .fumetto.tu { align-self: flex-end; background: var(--fumetto-tu); border-bottom-right-radius: 4px; }
 .fumetto.ia {
