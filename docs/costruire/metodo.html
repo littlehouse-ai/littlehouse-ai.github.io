@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Come si lavora con l'IA su un programma — IA alla mano</title>
-  <meta name="description" content="Il metodo per costruire e migliorare un programma con l'intelligenza artificiale senza perdersi: una modifica alla volta, descrivere cosa succede, salvare le versioni che funzionano, una lista di prove, e ripartire puliti tra una fase e l'altra. Esempio guidato ed esercizi per casa.">
+  <meta name="description" content="Il metodo per costruire e migliorare un programma con l'intelligenza artificiale senza perdersi: una modifica alla volta, descrivere cosa succede, salvare le versioni che funzionano, una lista di prove, ripartire puliti tra una fase e l'altra, e farsi spiegare punti deboli e rischi di quello che si è costruito. Esempio guidato ed esercizi per casa.">
   <link rel="canonical" href="https://littlehouse-ai.github.io/costruire/metodo.html">
   <link rel="icon" href="../immagini/favicon.svg" type="image/svg+xml">
   <script>try{var t=localStorage.getItem('tema');if(t==='chiaro'||t==='scuro')document.documentElement.dataset.tema=t}catch(e){}</script>
@@ -98,7 +98,7 @@
       <p class="sottotitolo">La prima versione di un'app arriva in un minuto. Il difficile viene dopo, quando la vuoi
         migliorare: una modifica ne rompe un'altra, la conversazione si allunga, non sai più quale versione funzionava.
         Qui impari il metodo che usano anche i programmatori, adattato a chi non programma.</p>
-      <p class="meta"><span class="grado avanzato"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●●○</span>Avanzato</span><span>⏱ 9 minuti di lettura</span><span>✎ 3 esercizi per casa, circa 40 minuti</span></p>
+      <p class="meta"><span class="grado avanzato"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●●●○</span>Avanzato</span><span>⏱ 10 minuti di lettura</span><span>✎ 3 esercizi per casa, circa 40 minuti</span></p>
 
       <section id="in-breve">
         <div class="riquadro breve">
@@ -107,6 +107,7 @@
             <li><strong>Una modifica alla volta</strong>, e dopo ogni modifica una prova. Tre cambi insieme sono tre possibili guasti mescolati.</li>
             <li>Quando qualcosa non va, descrivi <strong>cosa hai fatto, cosa ti aspettavi, cosa è successo</strong>. "Non funziona" non aiuta.</li>
             <li><strong>Salva le versioni</strong> che funzionano, tieni una <strong>lista di prove</strong>, e tra una fase e l'altra riparti da un riepilogo.</li>
+            <li>Prima di fidarti di quello che hai costruito, <strong>fatti spiegare com'è fatto e dove può cedere</strong>: funziona non vuol dire solido.</li>
           </ul>
         </div>
       </section>
@@ -204,6 +205,26 @@
           <a href="../come-chiedere/conversare.html">Correggere il tiro</a>: un riepilogo di cosa fa l'app e cosa avete
           deciso, una conversazione nuova, e come primo messaggio il riepilogo più l'ultima versione salvata. Si riparte
           puliti, con meno confusione e meno token.</p>
+
+        <h3 id="la-casa">Una casa senza calcoli strutturali</h3>
+        <p>Costruire un programma con l'IA senza saper programmare è un po' come tirare su una casa senza conoscere i
+          calcoli strutturali. Per una casetta in giardino va benissimo, ed è uno dei modi migliori per imparare. Ma la casa
+          resta tua: se una trave cede, l'IA non c'è, e chi ci entra si fida di te. Non serve diventare ingegneri. Serve
+          sapere com'è fatta, dove può cedere, e come si cerca un guasto. E chiederlo sempre, perché l'IA di solito non lo
+          dice da sola: consegna il lavoro e dice che funziona.</p>
+        <ol class="ricetta">
+          <li><strong>La pianta</strong><span>Fatti spiegare com'è fatto il programma: quali pezzi ha, cosa fa ognuno, dove tiene i dati. Due righe per pezzo, da tenere accanto al file.</span></li>
+          <li><strong>I punti deboli</strong><span>Chiedi cosa può andare storto: dati scritti in modo strano, file troppo grandi, internet che manca, il browser che cancella la memoria, due persone che lo usano insieme.</span></li>
+          <li><strong>Dove cercare un guasto</strong><span>Chiedi in anticipo: "se si rompe questo, dove guardo?". Cercare e correggere gli errori si chiama <em>debugging</em>, ed è metà del lavoro di ogni programmatore.</span></li>
+          <li><strong>Il collaudo</strong><span>Prima di darlo ad altri, chiedi all'IA di fare la parte del critico, anche con il suo stesso lavoro: rischi, problemi, cosa rifarebbe diversamente.</span></li>
+        </ol>
+
+        <div class="variante">
+          <h3>Il sopralluogo</h3>
+          <p>Da chiedere quando l'app funziona, prima di usarla per cose importanti o di darla ad altri.</p>
+          <pre class="richiesta">Ecco il programma che abbiamo costruito. Io non so programmare. Spiegami, in parole semplici: 1) com'è fatto, pezzo per pezzo, e dove tiene i dati; 2) i suoi punti deboli: cosa può andare storto, con quali dati o in quali situazioni; 3) i rischi per chi lo usa, compresi dati personali e sicurezza; 4) se si rompe, dove guardo per primo. Sii critico anche con il tuo lavoro: non dirmi solo che funziona.</pre>
+          <button class="copia" type="button">Copia la richiesta</button>
+        </div>
       </section>
 
       <section class="uso" id="varianti">
@@ -305,6 +326,8 @@
               già fatte. Se succede, riparti dall'ultima versione buona.</li>
             <li><strong>Riprova anche le cose vecchie.</strong> Il guasto più insidioso è quello in una parte che non hai
               toccato: lo trovi solo se riprovi tutto.</li>
+            <li><strong>Funziona non vuol dire solido.</strong> Un'app che regge le tue prove può cedere con dati veri, con
+              altre persone o dopo mesi. Prima di fidarti, il sopralluogo: com'è fatta, dove può cedere, quali rischi.</li>
             <li><strong>Sapere quando fermarsi.</strong> Se dopo cinque tentativi un problema resta, cambia strada: chiedi
               all'IA un modo diverso di fare la stessa cosa, o rinuncia a quella funzione.</li>
           </ul>
@@ -321,6 +344,7 @@
           <li><label><input type="checkbox"><span>Salvi le versioni che funzionano e sai tornare indietro.</span></label></li>
           <li><label><input type="checkbox"><span>Dopo ogni modifica rifai la tua lista di prove.</span></label></li>
           <li><label><input type="checkbox"><span>Sai trovare il messaggio d'errore nella console, e ripartire puliti con un riepilogo.</span></label></li>
+          <li><label><input type="checkbox"><span>Ti fai spiegare com'è fatto il tuo programma, i suoi punti deboli e i rischi, prima di fidarti.</span></label></li>
         </ul>
         <p class="nota esito-checklist"><span class="conteggio"></span>
           Le spunte restano salvate solo in questo browser: niente account, nessun dato inviato.
