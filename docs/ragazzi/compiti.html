@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compiti con l'IA: scorciatoia o palestra? — IA alla mano</title>
+  <meta name="description" content="Per ragazzi e genitori: cosa succede quando l'intelligenza artificiale fa i compiti al posto tuo, cosa dicono gli studi, perché i rilevatori di testi scritti dall'IA sbagliano, e come usarla per allenarti invece che per saltare l'allenamento. Esempio guidato ed esercizi.">
+  <link rel="canonical" href="https://littlehouse-ai.github.io/ragazzi/compiti.html">
+  <link rel="icon" href="../immagini/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('tema');if(t==='chiaro'||t==='scuro')document.documentElement.dataset.tema=t}catch(e){}</script>
+  <meta name="theme-color" content="#2f4f47" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#283a35" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="../font/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="IA alla mano">
+  <meta property="og:title" content="Compiti con l'IA: scorciatoia o palestra?">
+  <meta property="og:description" content="In allenamento chi si fa aiutare va meglio; alla verifica, da solo, va peggio. Come usare l'IA per i compiti senza perdere proprio quello che servivano a insegnarti.">
+  <meta property="og:url" content="https://littlehouse-ai.github.io/ragazzi/compiti.html">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="../stile/stile.css">
+  <script src="../stile/pagina.js" defer></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="testata">
+    <div class="dentro">
+      <a class="marchio" href="../index.html">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 15.5 16 8l8 7.5V24a1 1 0 0 1-1 1h-4.5v-5.5h-5V25H9a1 1 0 0 1-1-1z" fill="var(--carta)"/></svg>
+        IA alla mano
+      </a>
+      <nav class="menu" id="menu" aria-label="Pagine">
+        <a href="../index.html">Home</a>
+        <details class="sezioni">
+          <summary class="attuale">Sezioni</summary>
+          <ul class="sezioni-elenco">
+            <li><a href="../al-lavoro/index.html"><span class="sez-num">01</span>L'IA al lavoro</a></li>
+            <li><a href="../come-chiedere/index.html"><span class="sez-num">02</span>Come chiedere</a></li>
+            <li><a href="../cos-e-davvero/index.html"><span class="sez-num">03</span>Cos'è, davvero</a></li>
+            <li><a href="../verificare/index.html"><span class="sez-num">04</span>Il kit di verifica</a></li>
+            <li><a href="../privacy/index.html"><span class="sez-num">05</span>Privacy e sicurezza</a></li>
+            <li><a href="../strumenti/index.html"><span class="sez-num">06</span>Gli strumenti</a></li>
+            <li><a href="../immagini/index.html"><span class="sez-num">07</span>Immagini, voce, video</a></li>
+            <li><a href="../costruire/index.html"><span class="sez-num">08</span>Costruire con l'IA</a></li>
+            <li><a href="../sul-tuo-pc/index.html"><span class="sez-num">09</span>L'IA sul tuo PC e nei programmi</a></li>
+            <li class="arrivo"><span class="voce"><span class="sez-num">10</span>Ragazzi e scuola<span class="sez-stato">in arrivo</span></span></li>
+            <li><a href="../glossario/index.html"><span class="sez-num">11</span>Glossario</a></li>
+            <li class="tutte"><a href="../index.html#pagine">Tutte le pagine →</a></li>
+          </ul>
+        </details>
+      </nav>
+      <button class="tondo tema" type="button" aria-label="Cambia tema">
+        <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sole" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="tondo apri-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span class="righe"></span></button>
+    </div>
+  </header>
+
+  <main id="contenuto" class="lezione">
+
+    <aside class="laterale" aria-label="Lezioni della sezione">
+      <details class="laterale-box" open>
+        <summary>In questa pagina</summary>
+        <div class="laterale-elenco">
+          <p class="laterale-titolo"><a href="index.html">Ragazzi e scuola</a></p>
+          <ol class="lezioni">
+            <li data-lezione="ragazzi/studiare"><a href="studiare.html">Un insegnante che non si stanca mai</a></li>
+            <li data-lezione="ragazzi/compiti">
+              <a href="compiti.html" aria-current="page">Compiti: scorciatoia o palestra?</a>
+              <ol class="paragrafi">
+                <li><a href="#in-breve">In breve</a></li>
+                <li><a href="#esempio">Un esempio guidato</a></li>
+                <li><a href="#come-funziona">Perché funziona</a></li>
+                <li><a href="#varianti">Tre situazioni tipiche</a></li>
+                <li><a href="#esercizi">Esercizi per casa</a></li>
+                <li><a href="#attenzione">Attenzione</a></li>
+                <li><a href="#hai-capito">Hai capito se…</a></li>
+              </ol>
+            </li>
+            <li data-lezione="ragazzi/mi-capisce"><a href="mi-capisce.html">«L'IA mi capisce»</a></li>
+            <li data-lezione="ragazzi/falsi"><a href="falsi.html">Foto, compagni e falsi</a></li>
+            <li data-lezione="ragazzi/genitori"><a href="genitori.html">Per i genitori</a></li>
+          </ol>
+        </div>
+      </details>
+    </aside>
+
+    <article>
+      <p class="occhiello">Ragazzi e scuola · Lezione 2 di 5</p>
+      <h1>Compiti: scorciatoia o palestra?</h1>
+      <p class="sottotitolo">Un compito non serve al prof: serve a te. È l'allenamento per scrivere, ragionare, ricordare,
+        e anche per sbagliare e correggerti. Se lo fa l'IA, il compito c'è, ma l'allenamento no. E gli anni della scuola
+        sono proprio quelli in cui questo allenamento rende di più.</p>
+      <p class="meta"><span class="grado base"><span class="solo-lettori">Livello: </span><span class="pallini" aria-hidden="true">●○○○</span>Base</span><span>⏱ 8 minuti di lettura</span><span>✎ 3 esercizi per casa, circa 50 minuti</span></p>
+
+      <section id="in-breve">
+        <div class="riquadro breve">
+          <p class="etichetta">In breve</p>
+          <ul>
+            <li>Se l'IA fa il compito, <strong>il compito c'è, ma tu non ti sei allenato</strong>: alla verifica, e all'orale, si vede.</li>
+            <li>Due regole: <strong>prima provi tu, poi chiedi</strong>; e chiedi <strong>un indizio, non la soluzione</strong>.</li>
+            <li>I programmi che "scoprono" i testi dell'IA <strong>sbagliano spesso</strong>: tieni le tue bozze, sono la prova del tuo lavoro.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="uso" id="esempio">
+        <h2>Un esempio guidato</h2>
+        <p>Per lunedì c'è da scrivere un tema: "Racconta una giornata che ricordi bene". È domenica sera, e la tentazione è
+          forte.</p>
+
+        <figure class="chat" data-passo="1">
+          <figcaption>Primo passo: la scorciatoia</figcaption>
+          <div class="chat-corpo">
+            <div class="fumetto tu"><span class="chi">Tu</span>
+              <p>Scrivimi un tema di una pagina su "Racconta una giornata che ricordi bene", per la seconda superiore.</p>
+            </div>
+            <div class="fumetto ia"><span class="chi">IA</span>
+              <p>Ci sono giornate che restano impresse nella memoria come fotografie. Per me, una di queste è il giorno in
+                cui ho visto il mare per la prima volta. Avevo sette anni, e il sole splendeva alto nel cielo… […]</p>
+            </div>
+          </div>
+        </figure>
+        <ul class="osservazioni">
+          <li class="no">Non è il tuo ricordo: il mare a sette anni potrebbe non esserci mai stato. È un tema di nessuno.</li>
+          <li class="no">Il prof conosce come scrivi. Un testo tutto liscio e senza un dettaglio vero si nota.</li>
+          <li class="no">E il prossimo tema lo scrivi in classe, a mano, senza IA: lì l'allenamento che hai saltato manca.</li>
+        </ul>
+
+        <figure class="chat" data-passo="2">
+          <figcaption>Secondo passo: l'IA come allenatore, per trovare le idee</figcaption>
+          <div class="chat-corpo">
+            <div class="fumetto tu"><span class="chi">Tu</span>
+              <p>Devo scrivere un tema su "Racconta una giornata che ricordi bene". Non scriverlo tu: fammi cinque domande
+                che mi aiutino a trovare un ricordo mio e i dettagli per raccontarlo.</p>
+            </div>
+            <div class="fumetto ia"><span class="chi">IA</span>
+              <p>Volentieri. 1. C'è un giorno in cui hai provato un'emozione fortissima, bella o brutta? 2. Dov'eri, e chi
+                c'era con te? 3. Cosa si sentiva: rumori, odori, il tempo che faceva? 4. C'è una frase che qualcuno ha detto
+                quel giorno e che ricordi ancora? 5. Cosa è cambiato, per te, dopo quella giornata?</p>
+            </div>
+          </div>
+        </figure>
+        <ul class="osservazioni">
+          <li class="si">Le domande sono generiche, ma le risposte sono tue: la finale del torneo persa ai rigori, il
+            nonno che ti ha detto "la prossima volta tira più basso".</li>
+          <li class="si">Con questi dettagli il tema lo scrivi tu, e nessun altro avrebbe potuto scriverlo così.</li>
+        </ul>
+
+        <figure class="chat" data-passo="3">
+          <figcaption>Terzo passo: rileggere senza riscrivere</figcaption>
+          <div class="chat-corpo">
+            <div class="fumetto tu"><span class="chi">Tu</span>
+              <p>Ecco il mio tema. Non riscriverlo: dimmi le tre cose più importanti da migliorare, e gli errori di
+                grammatica, con la riga in cui sono. [il tuo testo]</p>
+            </div>
+            <div class="fumetto ia"><span class="chi">IA</span>
+              <p>Tre cose: 1. L'inizio è lento, parti dal momento dei rigori, che è il più forte. 2. Nel terzo paragrafo
+                racconti, ma non dici cosa provavi. 3. La frase del nonno è bellissima: mettila alla fine. Errori: riga 4,
+                "qual'è" si scrive "qual è"; riga 9, manca la virgola prima di "ma".</p>
+            </div>
+          </div>
+        </figure>
+        <p>Il tema è tuo, dalla prima all'ultima parola. L'IA ti ha aiutato a cominciare e a rileggere, come farebbe un buon
+          allenatore, ma la fatica l'hai fatta tu. Ed è quella fatica che, il giorno del tema in classe, ti fa trovare le
+          parole.</p>
+        <p class="nota">Le risposte in questa pagina sono esempi. Ogni IA risponde con parole un po' diverse: è normale.</p>
+      </section>
+
+      <section class="uso" id="come-funziona">
+        <h2>Perché funziona</h2>
+        <p>Pensa alla palestra. Se un robot sollevasse i pesi al posto tuo, il peso salirebbe lo stesso, ma i tuoi muscoli
+          no. Con i compiti è uguale: il risultato, il tema o l'esercizio, conta poco. Quello che conta è cosa succede nella
+          tua testa mentre lo fai.</p>
+        <p>Non è solo un modo di dire. In uno studio su quasi mille studenti di matematica delle superiori, pubblicato nel
+          2025 su una rivista scientifica importante, chi si allenava con una chat libera di aiutarlo andava molto meglio
+          negli esercizi: il 48% in più. Ma alla verifica, senza IA, andava <strong>il 17% peggio</strong> di chi non l'aveva
+          mai usata. Chi invece usava una versione che dava indizi e non soluzioni non perdeva quasi niente.
+          (<a href="https://chibe.upenn.edu/publications/generative-ai-without-guardrails-can-harm-learning-evidence-from-high-school-mathematics">Lo studio</a>.)
+          Un altro esperimento, più piccolo e non ancora verificato da altri scienziati, ha notato che più di quattro su cinque fra quelli che
+          avevano scritto un saggio con l'IA, pochi minuti dopo, non riuscivano a citarne una frase.
+          (<a href="https://www.media.mit.edu/publications/your-brain-on-chatgpt/">L'esperimento</a>.)</p>
+
+        <div class="confronto">
+          <div class="si">
+            <h4>Come palestra</h4>
+            <ul>
+              <li>Provi tu, poi chiedi un indizio</li>
+              <li>Ti fai spiegare l'errore, e lo correggi tu</li>
+              <li>Alla verifica, senza IA, sai farlo</li>
+            </ul>
+          </div>
+          <div class="no">
+            <h4>Come scorciatoia</h4>
+            <ul>
+              <li>Chiedi il compito finito</li>
+              <li>Copi senza capire cosa c'è dentro</li>
+              <li>Alla verifica, o all'orale, non sai da dove partire</li>
+            </ul>
+          </div>
+        </div>
+
+        <ol class="ricetta">
+          <li><strong>Prima provi tu</strong><span>Anche male, anche a metà. Poi chiedi, partendo da quello che hai fatto.</span></li>
+          <li><strong>Un indizio, non la soluzione</strong><span>"Dimmi solo il primo passo", "dimmi dove sbaglio, senza correggerlo".</span></li>
+          <li><strong>Le regole del prof</strong><span>Ogni prof decide se e come si può usare l'IA. Se non è chiaro, chiedi; se l'hai usata e si può, dillo.</span></li>
+        </ol>
+
+        <h3 id="rilevatori">E i programmi che "scoprono" l'IA?</h3>
+        <p>Esistono programmi che promettono di riconoscere un testo scritto dall'IA. Funzionano male. L'azienda che ha creato
+          una delle chat più usate aveva fatto il suo: l'ha ritirato dopo pochi mesi, perché ne riconosceva solo uno su
+          quattro e accusava anche testi scritti da persone. In uno studio dell'università di Stanford, più di metà dei temi
+          scritti da studenti che non erano di madrelingua inglese venivano scambiati per testi dell'IA.
+          (<a href="https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers">Lo studio</a>.)</p>
+        <p>Vuol dire due cose. Primo: copiare dall'IA non è "sicuro", perché il prof non ha bisogno di un programma: gli
+          basta chiederti di spiegare a voce quello che hai scritto. Secondo: puoi essere accusato anche se il compito l'hai
+          fatto tu. Per questo conviene <strong>tenere le bozze</strong>: gli appunti, le versioni precedenti, la cronologia
+          del documento. Sono la prova migliore del tuo lavoro.</p>
+
+        <div class="riquadro genitori">
+          <p class="etichetta">Per i genitori</p>
+          <ul>
+            <li>Il controllo più efficace non è un programma: è chiedere "raccontami cosa hai scritto, e perché". Chi ha fatto
+              il compito sa spiegarlo; chi l'ha copiato no.</li>
+            <li>Non fidatevi dei rilevatori online, né per accusare né per tranquillizzarvi: sbagliano in tutte e due le
+              direzioni.</li>
+            <li>Più che vietare, chiedete come la usa: "per capire" e "per farsi fare" sono due cose molto diverse, e i
+              ragazzi lo sanno. Le regole della scuola sono un buon punto di partenza per parlarne.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="uso" id="varianti">
+        <h2>Tre situazioni tipiche</h2>
+
+        <div class="variante">
+          <h3>Trovare le idee per un tema</h3>
+          <p>Le domande giuste per tirare fuori i tuoi ricordi e le tue opinioni. Il testo poi lo scrivi tu.</p>
+          <pre class="richiesta">Devo scrivere un tema su <span class="segnaposto">[traccia]</span>. Non scriverlo tu. Fammi cinque domande che mi aiutino a trovare idee mie, esempi e dettagli concreti. Poi aiutami a mettere in ordine le mie risposte in una scaletta, senza aggiungere idee tue.</pre>
+          <button class="copia" type="button">Copia la richiesta</button>
+        </div>
+
+        <div class="variante">
+          <h3>Rileggi il mio testo, senza riscriverlo</h3>
+          <p>Come un correttore: ti dice cosa migliorare, ma la penna resta in mano tua.</p>
+          <pre class="richiesta">Questo è un mio testo per <span class="segnaposto">[materia e classe]</span>. Non riscriverlo. Dimmi le tre cose più importanti da migliorare e gli errori di grammatica, indicando la riga. Spiegami il perché di ogni correzione.
+
+<span class="segnaposto">[il tuo testo]</span></pre>
+          <button class="copia" type="button">Copia la richiesta</button>
+        </div>
+
+        <div class="variante">
+          <h3>Un esercizio bloccato</h3>
+          <p>Hai provato, sei fermo a metà. Chiedi solo quello che serve per ripartire.</p>
+          <pre class="richiesta">Sto facendo questo esercizio: <span class="segnaposto">[testo]</span>. Sono arrivato fin qui: <span class="segnaposto">[i tuoi passaggi]</span>. Non darmi la soluzione: dimmi solo il prossimo passo, o un indizio per trovarlo.</pre>
+          <button class="copia" type="button">Copia la richiesta</button>
+        </div>
+      </section>
+
+      <section class="uso" id="esercizi">
+        <h2>Esercizi per casa</h2>
+
+        <div class="esercizio">
+          <div class="esercizio-testa"><span class="livello facile">Facile</span><span class="durata">15 minuti</span></div>
+          <h3>1. Prima io, poi lei</h3>
+          <p>Prendi un esercizio dei compiti di oggi. Fallo da solo, fino in fondo o fin dove riesci. Solo dopo, usa la
+            richiesta "Un esercizio bloccato", o chiedi di controllare i tuoi passaggi.</p>
+          <h4>Cosa osservare</h4>
+          <ul>
+            <li>Fin dove sei arrivato da solo? L'indizio ti è bastato per finire?</li>
+          </ul>
+          <details class="soluzione">
+            <summary>Cosa è normale aspettarsi</summary>
+            <div class="dentro">
+              <p>Spesso si arriva più lontano di quanto si pensava, e l'indizio basta. Quando non basta, chiedine un altro,
+                non la soluzione: ogni passo che trovi da solo è un passo che alla verifica saprai fare.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="esercizio">
+          <div class="esercizio-testa"><span class="livello medio">Medio</span><span class="durata">20 minuti</span></div>
+          <h3>2. Il tema allenato</h3>
+          <p>Al prossimo tema, segui i tre passi dell'esempio: domande per trovare le idee, scrittura tutta tua, rilettura
+            senza riscrittura.</p>
+          <ol class="passi">
+            <li>Salva le tue risposte alle domande e la prima versione del testo.</li>
+            <li>Correggi tu, una per una, le cose segnalate dall'IA.</li>
+          </ol>
+          <h4>Cosa osservare</h4>
+          <ul>
+            <li>Il tema finale ha dettagli che solo tu potevi scrivere?</li>
+            <li>Gli errori segnalati sono davvero errori? Controlla almeno uno sulla grammatica del libro.</li>
+          </ul>
+          <details class="soluzione">
+            <summary>Cosa è normale aspettarsi</summary>
+            <div class="dentro">
+              <p>Di solito il tema esce più personale di quanto ti aspettavi, perché le domande tirano fuori i dettagli. Le
+                correzioni sono quasi sempre giuste, ma non sempre: a volte l'IA "corregge" una frase che andava bene. Se non
+                sei d'accordo, controlla. E le bozze salvate sono la prova che il lavoro è tuo.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="esercizio">
+          <div class="esercizio-testa"><span class="livello sfida">Sfida</span><span class="durata">15 minuti</span></div>
+          <h3>3. Spiegalo a voce</h3>
+          <p>Prendi un compito che hai fatto con l'aiuto dell'IA. Chiudi tutto e spiegalo a voce, a qualcuno o registrandoti
+            col telefono, come se fossi all'interrogazione: cosa hai fatto, e perché.</p>
+          <h4>Cosa osservare</h4>
+          <ul>
+            <li>Ci sei riuscito senza guardare? Dove ti sei bloccato?</li>
+          </ul>
+          <details class="soluzione">
+            <summary>Il senso dell'esercizio</summary>
+            <div class="dentro">
+              <p>È lo stesso test che fa il prof all'orale, e il più onesto che ci sia. Se sai spiegarlo, l'IA ti ha
+                aiutato a imparare. Se ti blocchi, in quel punto hai preso una scorciatoia: torna lì e fattelo spiegare,
+                finché non sai rifarlo da solo.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="uso" id="attenzione">
+        <h2>Attenzione</h2>
+        <div class="riquadro attenzione">
+          <p class="etichetta">Prima di aprire la chat per i compiti</p>
+          <ul>
+            <li><strong>Copiare dall'IA è copiare.</strong> Consegnare come tuo un testo scritto da altri, persona o
+              programma, ha le stesse conseguenze.</li>
+            <li><strong>Ogni prof ha le sue regole.</strong> C'è chi permette l'IA per alcune cose e chi no: chiedi, e se
+              l'hai usata dove si può, dillo.</li>
+            <li><strong>Tieni le bozze.</strong> Appunti e versioni precedenti ti difendono se un programma, sbagliando, dice
+              che il tuo testo l'ha scritto l'IA.</li>
+            <li><strong>Il tempo risparmiato oggi lo paghi dopo.</strong> Alla verifica e all'esame l'IA non c'è: quello che
+              non hai allenato, manca.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="uso" id="hai-capito">
+        <h2>Hai capito se…</h2>
+        <p>Spunta quello che ti senti di saper fare. Se manca qualcosa, torna all'esercizio che ne parla.
+          Il pallino della lezione, nella barra laterale, si riempie man mano.</p>
+        <ul class="checklist" data-lezione="ragazzi/compiti">
+          <li><label><input type="checkbox"><span>Provi da solo prima di chiedere all'IA.</span></label></li>
+          <li><label><input type="checkbox"><span>Chiedi indizi e correzioni, non il compito finito.</span></label></li>
+          <li><label><input type="checkbox"><span>Sai spiegare a voce ogni compito che consegni.</span></label></li>
+          <li><label><input type="checkbox"><span>Conosci le regole dei tuoi prof sull'IA, e le rispetti.</span></label></li>
+          <li><label><input type="checkbox"><span>Tieni le bozze del tuo lavoro.</span></label></li>
+        </ul>
+        <p class="nota esito-checklist"><span class="conteggio"></span>
+          Le spunte restano salvate solo in questo browser: niente account, nessun dato inviato.
+          <button class="azzera" type="button">Togli tutte le spunte</button></p>
+      </section>
+
+      <nav class="avanti" aria-label="Lezioni vicine">
+        <a href="studiare.html">← Lezione 1: Un insegnante che non si stanca mai</a>
+        <a href="mi-capisce.html">Lezione 3: «L'IA mi capisce» →</a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="piede">
+    <div class="dentro">
+      <p><strong>IA alla mano</strong> · aggiornato a dicembre 2026</p>
+      <p>Nessun tracciamento, nessun cookie, nessuna pubblicità. Il sito è aperto:
+        <a href="https://github.com/littlehouse-ai/littlehouse-ai.github.io">i testi sono su GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
