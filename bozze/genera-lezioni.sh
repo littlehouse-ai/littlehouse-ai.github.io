@@ -54,6 +54,11 @@ case "$sez" in
     slugs=(creare modificare voce video riconoscere diritti)
     etichette=("Creare immagini" "Modificare le foto" "Parlare con l'IA" "Video con l'IA" "Riconoscere i contenuti generati" "Immagini, stili e voci di altri")
     ;;
+  ragazzi)
+    NOME="Ragazzi e scuola"
+    slugs=(studiare compiti mi-capisce falsi genitori)
+    etichette=("Un insegnante che non si stanca mai" "Compiti: scorciatoia o palestra?" "«L'IA mi capisce»" "Foto, compagni e falsi" "Per i genitori")
+    ;;
   strumenti)
     NOME="Gli strumenti"
     slugs=(chat funzioni sul-pc)
@@ -62,7 +67,7 @@ case "$sez" in
     PARAGRAFI_DAL_TESTO=1
     PAROLA="Scheda"
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|immagini|costruire|sul-tuo-pc|strumenti"; exit 1 ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|immagini|costruire|sul-tuo-pc|strumenti|ragazzi"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"

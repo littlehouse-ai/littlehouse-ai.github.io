@@ -376,7 +376,7 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 2.2rem 1.25rem 4rem
 }
 .sottotitolo { font-size: 1.22rem; color: var(--tenue); } /* larga quanto la colonna del testo */
 
-/* ---------- Riquadri fissi: In breve, Prova tu, Attenzione ---------- */
+/* ---------- Riquadri fissi: In breve, Prova tu, Attenzione (e Per i genitori, nella sezione Ragazzi) ---------- */
 
 .riquadro {
   border-left: 5px solid; border-radius: var(--raggio);
@@ -402,6 +402,10 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 2.2rem 1.25rem 4rem
 .attenzione { background: var(--attenzione-sfondo); border-color: var(--attenzione-bordo); }
 .attenzione .etichetta { color: var(--attenzione-bordo); }
 .attenzione .etichetta::before { content: "!"; font-weight: 800; }
+
+.genitori { background: var(--ricetta-sfondo); border-color: var(--ricetta-num); }
+.genitori .etichetta { color: var(--ricetta-num); }
+.genitori .etichetta::before { content: "⌂"; }
 
 /* Richiesta da copiare */
 .richiesta {
