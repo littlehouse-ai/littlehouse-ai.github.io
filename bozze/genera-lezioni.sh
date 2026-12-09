@@ -68,6 +68,9 @@ esac
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
 SITO="$RADICE/docs/$sez"
 FR="$RADICE/bozze/$sez"
+# la sezione che viene dopo questa ("cartella|numero|nome"), letta dall'elenco SEZIONI di aggiorna-menu.sh
+PROSSIMA=$(sed -n '/^SEZIONI=(/,/^)/p' "$RADICE/bozze/aggiorna-menu.sh" | grep -o '"[^"]*"' | tr -d '"' |
+  grep -A1 "^$sez|" | sed -n 2p)
 mkdir -p "$SITO"
 n=${#slugs[@]}
 
@@ -188,6 +191,10 @@ else
 fi
 if [ "$i" -lt $((n-1)) ]; then
   printf '        <a href="%s.html">%s %d: %s →</a>\n' "${slugs[$((i+1))]}" "$PAROLA" "$((i+2))" "${etichette[$((i+1))]}"
+elif [ -n "$PROSSIMA" ]; then
+  # ultima lezione: rimanda alla sezione successiva (dall'elenco unico di aggiorna-menu.sh)
+  printf '        <a href="../%s/index.html">Fine della sezione. Prossima: %s · %s →</a>\n' \
+    "${PROSSIMA%%|*}" "$(echo "$PROSSIMA" | cut -d'|' -f2)" "${PROSSIMA##*|}"
 else
   echo '        <a href="index.html">Fine della sezione: torna all'"'"'indice →</a>'
 fi
