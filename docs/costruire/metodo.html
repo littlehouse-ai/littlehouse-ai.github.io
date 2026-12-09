@@ -217,14 +217,30 @@
           <li><strong>I punti deboli</strong><span>Chiedi cosa può andare storto: dati scritti in modo strano, file troppo grandi, internet che manca, il browser che cancella la memoria, due persone che lo usano insieme.</span></li>
           <li><strong>Dove cercare un guasto</strong><span>Chiedi in anticipo: "se si rompe questo, dove guardo?". Cercare e correggere gli errori si chiama <em>debugging</em>, ed è metà del lavoro di ogni programmatore.</span></li>
           <li><strong>Il collaudo</strong><span>Prima di darlo ad altri, chiedi all'IA di fare la parte del critico, anche con il suo stesso lavoro: rischi, problemi, cosa rifarebbe diversamente.</span></li>
+          <li><strong>Un parere fuori dall'IA</strong><span>Controlla le cose importanti su fonti autorevoli e, se il programma conta, fallo vedere a chi programma di mestiere. Come per una casa: il progetto lo guarda anche un tecnico.</span></li>
         </ol>
 
         <div class="variante">
           <h3>Il sopralluogo</h3>
           <p>Da chiedere quando l'app funziona, prima di usarla per cose importanti o di darla ad altri.</p>
-          <pre class="richiesta">Ecco il programma che abbiamo costruito. Io non so programmare. Spiegami, in parole semplici: 1) com'è fatto, pezzo per pezzo, e dove tiene i dati; 2) i suoi punti deboli: cosa può andare storto, con quali dati o in quali situazioni; 3) i rischi per chi lo usa, compresi dati personali e sicurezza; 4) se si rompe, dove guardo per primo. Sii critico anche con il tuo lavoro: non dirmi solo che funziona.</pre>
+          <pre class="richiesta">Ecco il programma che abbiamo costruito. Io non so programmare. Spiegami, in parole semplici: 1) com'è fatto, pezzo per pezzo, e dove tiene i dati; 2) i suoi punti deboli: cosa può andare storto, con quali dati o in quali situazioni; 3) i rischi per chi lo usa, compresi dati personali e sicurezza; 4) se si rompe, dove guardo per primo; 5) quali fonti ufficiali dovrei leggere per controllare, e su cosa farei bene a sentire un esperto. Sii critico anche con il tuo lavoro: non dirmi solo che funziona.</pre>
           <button class="copia" type="button">Copia la richiesta</button>
         </div>
+
+        <p><strong>Il sopralluogo dell'IA è un primo controllo, non un certificato.</strong> L'IA che ha scritto il codice,
+          quando lo ricontrolla, può avere gli stessi punti ciechi di quando l'ha scritto, e a volte cita regole o
+          funzioni che non esistono. Per questo, come per ogni programma, conviene sentire anche voci fuori dall'IA:</p>
+        <ul>
+          <li><strong>la documentazione ufficiale</strong> del linguaggio o del programma che usi: per le pagine web, per
+            esempio, le guide gratuite della fondazione Mozilla (<a href="https://developer.mozilla.org/it/">MDN</a>), anche in italiano;</li>
+          <li><strong>le buone pratiche</strong> pubblicate da chi si occupa di sicurezza, come le guide gratuite di <a href="https://owasp.org/">OWASP</a>,
+            un'organizzazione internazionale senza scopo di lucro;</li>
+          <li><strong>le persone</strong>: un collega o un amico che programma, un forum di programmatori, e per le cose
+            serie un professionista, che ne risponde.</li>
+        </ul>
+        <p>Un buon modo di usare l'IA, qui, è farsi dire <em>dove</em> controllare e <em>cosa</em> chiedere all'esperto,
+          e poi andare a vedere di persona. Vale la stessa regola del resto del sito: <a href="../verificare/index.html">si
+          verifica fuori dall'IA</a>.</p>
       </section>
 
       <section class="uso" id="varianti">
@@ -327,7 +343,8 @@
             <li><strong>Riprova anche le cose vecchie.</strong> Il guasto più insidioso è quello in una parte che non hai
               toccato: lo trovi solo se riprovi tutto.</li>
             <li><strong>Funziona non vuol dire solido.</strong> Un'app che regge le tue prove può cedere con dati veri, con
-              altre persone o dopo mesi. Prima di fidarti, il sopralluogo: com'è fatta, dove può cedere, quali rischi.</li>
+              altre persone o dopo mesi. Prima di fidarti, il sopralluogo: com'è fatta, dove può cedere, quali rischi. E per le cose che contano, un
+              parere fuori dall'IA: documentazione ufficiale, buone pratiche, un esperto.</li>
             <li><strong>Sapere quando fermarsi.</strong> Se dopo cinque tentativi un problema resta, cambia strada: chiedi
               all'IA un modo diverso di fare la stessa cosa, o rinuncia a quella funzione.</li>
           </ul>
@@ -344,7 +361,7 @@
           <li><label><input type="checkbox"><span>Salvi le versioni che funzionano e sai tornare indietro.</span></label></li>
           <li><label><input type="checkbox"><span>Dopo ogni modifica rifai la tua lista di prove.</span></label></li>
           <li><label><input type="checkbox"><span>Sai trovare il messaggio d'errore nella console, e ripartire puliti con un riepilogo.</span></label></li>
-          <li><label><input type="checkbox"><span>Ti fai spiegare com'è fatto il tuo programma, i suoi punti deboli e i rischi, prima di fidarti.</span></label></li>
+          <li><label><input type="checkbox"><span>Ti fai spiegare com'è fatto il tuo programma, punti deboli e rischi, e controlli le cose importanti anche fuori dall'IA.</span></label></li>
         </ul>
         <p class="nota esito-checklist"><span class="conteggio"></span>
           Le spunte restano salvate solo in questo browser: niente account, nessun dato inviato.
