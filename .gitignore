@@ -7,4 +7,5 @@ Thumbs.db
 # Note private del progetto (backup nel repo .git-note, sul fuserver)
 CLAUDE.md
 BACKLOG.md
+illustrazioni/
 .git-note/

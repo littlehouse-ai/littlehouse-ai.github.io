@@ -801,6 +801,23 @@ a.parola {
 }
 a.parola:hover { color: var(--accento); text-decoration-style: solid; }
 
+/* Illustrazioni delle sezioni: bordi sfumati nella carta (tema chiaro); nel tema scuro, cartoncino arrotondato */
+figure.illustrazione { margin: 1.6rem 0 1.8rem; }
+figure.illustrazione .cornice { display: block; position: relative; }
+figure.illustrazione img { display: block; width: 100%; height: auto; }
+figure.illustrazione .cornice::after {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  box-shadow: inset 0 0 2.2rem 1.6rem var(--carta);
+}
+figure.illustrazione figcaption { margin-top: .5rem; text-align: center; font-size: .92rem; color: var(--tenue); }
+figure.illustrazione figcaption .ia { display: block; font-size: .8rem; margin-top: .15rem; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="chiaro"]) figure.illustrazione .cornice { border-radius: 14px; overflow: hidden; filter: brightness(.9); }
+  :root:not([data-tema="chiaro"]) figure.illustrazione .cornice::after { display: none; }
+}
+:root[data-tema="scuro"] figure.illustrazione .cornice { border-radius: 14px; overflow: hidden; filter: brightness(.9); }
+:root[data-tema="scuro"] figure.illustrazione .cornice::after { display: none; }
+
 /* ---------- Ingredienti, varianti, esercizi ---------- */
 
 .ricetta {
