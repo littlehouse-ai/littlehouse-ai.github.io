@@ -812,6 +812,7 @@ figure.illustrazione .cornice::after {
 figure.illustrazione figcaption { margin-top: .5rem; text-align: center; font-size: .92rem; color: var(--tenue); }
 figure.illustrazione figcaption .ia { display: block; font-size: .8rem; margin-top: .15rem; }
 figure.illustrazione.copertina { margin: 2rem 0 .5rem; }
+.avvio { margin: 1.8rem 0 2.6rem; } /* pulsante "Comincia da qui" della home, dopo l'introduzione */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="chiaro"]) figure.illustrazione .cornice { border-radius: 14px; overflow: hidden; filter: brightness(.9); }
   :root:not([data-tema="chiaro"]) figure.illustrazione .cornice::after { display: none; }
