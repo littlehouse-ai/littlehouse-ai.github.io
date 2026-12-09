@@ -376,7 +376,7 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 2.2rem 1.25rem 4rem
 }
 .sottotitolo { font-size: 1.22rem; color: var(--tenue); } /* larga quanto la colonna del testo */
 
-/* ---------- Riquadri fissi: In breve, Prova tu, Attenzione (e Per i genitori, nella sezione Ragazzi) ---------- */
+/* ---------- Riquadri fissi: In breve, Prova tu, Attenzione (e Per i genitori, nella sezione Ragazzi; il Foglio, nella sezione Insieme) ---------- */
 
 .riquadro {
   border-left: 5px solid; border-radius: var(--raggio);
@@ -406,6 +406,15 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 2.2rem 1.25rem 4rem
 .genitori { background: var(--ricetta-sfondo); border-color: var(--ricetta-num); }
 .genitori .etichetta { color: var(--ricetta-num); }
 .genitori .etichetta::before { content: "⌂"; }
+
+/* Foglio da lasciare sul tavolo (sezione Insieme): testo grande, bordo tratteggiato; in stampa su una pagina a sé */
+.foglio { background: var(--carta); border: 2px dashed var(--prova-bordo); border-left-width: 5px; border-left-style: solid;
+  font-size: 1.25rem; line-height: 1.6; padding: 1.2rem 1.5rem .6rem; }
+.foglio .etichetta { color: var(--prova-bordo); font-size: .9rem; }
+.foglio .etichetta::before { content: "✂"; }
+.foglio ol { padding-left: 1.6rem; margin: 0 0 1rem; }
+.foglio li { margin-bottom: .6rem; }
+.foglio li::marker { font-weight: 800; color: var(--prova-bordo); }
 
 /* Richiesta da copiare */
 .richiesta {
@@ -913,4 +922,5 @@ details.soluzione .dentro { padding-bottom: .6rem; }
   .js .turno .perc { visibility: visible !important; }
   .js .turno .opzione::before { width: calc(var(--p) * 1%) !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
+  .foglio { break-before: page; break-after: page; break-inside: avoid; font-size: 20pt; border-color: #000; background: #fff; }
 }

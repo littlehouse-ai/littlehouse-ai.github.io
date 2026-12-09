@@ -59,6 +59,11 @@ case "$sez" in
     slugs=(studiare compiti mi-capisce falsi genitori)
     etichette=("Un insegnante che non si stanca mai" "Compiti: scorciatoia o palestra?" "«L'IA mi capisce»" "Foto, compagni e falsi" "Per i genitori")
     ;;
+  insieme)
+    NOME="Insieme, passo passo"
+    slugs=(accompagnare voce parole lettere truffe)
+    etichette=("Accompagnare, non sostituire" "Parlarle a voce" "Le parole nuove" "Una lettera difficile" "Voci finte e truffe")
+    ;;
   strumenti)
     NOME="Gli strumenti"
     slugs=(chat funzioni sul-pc)
@@ -67,7 +72,7 @@ case "$sez" in
     PARAGRAFI_DAL_TESTO=1
     PAROLA="Scheda"
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|immagini|costruire|sul-tuo-pc|strumenti|ragazzi"; exit 1 ;;
+  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|immagini|costruire|sul-tuo-pc|strumenti|ragazzi|insieme"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
