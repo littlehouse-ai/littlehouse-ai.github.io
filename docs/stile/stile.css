@@ -407,6 +407,19 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 2.2rem 1.25rem 4rem
 .genitori .etichetta { color: var(--ricetta-num); }
 .genitori .etichetta::before { content: "⌂"; }
 
+/* Quadro a tre colonne (sezione L'IA e il mondo): già vero / discusso / ipotesi */
+.quadro { display: grid; gap: 1rem; margin: 1.4rem 0; }
+@media (min-width: 720px) { .quadro { grid-template-columns: repeat(3, 1fr); } }
+.quadro > div { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--raggio); padding: .9rem 1rem .4rem; }
+.quadro h4 { margin: 0 0 .5rem; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+.quadro ul { padding-left: 1.1rem; margin: 0 0 .6rem; font-size: .96rem; }
+.quadro .vero { border-top: 5px solid var(--prova-bordo); }
+.quadro .vero h4 { color: var(--prova-bordo); }
+.quadro .discusso { border-top: 5px solid var(--ricetta-num); }
+.quadro .discusso h4 { color: var(--ricetta-num); }
+.quadro .ipotesi { border-top: 5px solid var(--attenzione-bordo); }
+.quadro .ipotesi h4 { color: var(--attenzione-bordo); }
+
 /* Foglio da lasciare sul tavolo (sezione Insieme): testo grande, bordo tratteggiato; in stampa su una pagina a sé */
 .foglio { background: var(--carta); border: 2px dashed var(--prova-bordo); border-left-width: 5px; border-left-style: solid;
   font-size: 1.25rem; line-height: 1.6; padding: 1.2rem 1.5rem .6rem; }

@@ -23,7 +23,8 @@ SEZIONI=(
   "sul-tuo-pc|09|L'IA sul tuo PC e nei programmi"
   "ragazzi|10|Ragazzi e scuola"
   "insieme|11|Insieme, passo passo"
-  "glossario|12|Glossario"
+  "mondo|12|L'IA e il mondo"
+  "glossario|13|Glossario"
 )
 
 # $1 prefisso dei link ("" nella home, "../" nelle sezioni), $2 sezione corrente ("" nella home),
