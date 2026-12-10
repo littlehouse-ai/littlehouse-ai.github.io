@@ -10,21 +10,26 @@ set -e
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
 DOCS="$RADICE/docs"
 
-# cartella|numero|nome, nell'ordine della home
+# cartella|numero|nome, nell'ordine della home. Una riga "-|Titolo" apre un gruppo (titoletto nel menu).
 SEZIONI=(
+  "-|Il percorso"
   "al-lavoro|01|L'IA al lavoro"
-  "come-chiedere|02|Come chiedere"
-  "cos-e-davvero|03|Cos'è, davvero"
-  "verificare|04|Il kit di verifica"
-  "privacy|05|Privacy e sicurezza"
-  "strumenti|06|Gli strumenti"
+  "in-tasca|02|L'IA in tasca"
+  "come-chiedere|03|Come chiedere"
+  "cos-e-davvero|04|Cos'è, davvero"
+  "verificare|05|Il kit di verifica"
+  "privacy|06|Privacy e sicurezza"
   "immagini|07|Immagini, voce, video"
-  "costruire|08|Costruire con l'IA"
-  "sul-tuo-pc|09|L'IA sul tuo PC e nei programmi"
-  "ragazzi|10|Ragazzi e scuola"
-  "insieme|11|Insieme, passo passo"
-  "mondo|12|L'IA e il mondo"
-  "glossario|13|Glossario"
+  "mondo|08|L'IA e il mondo"
+  "-|Per andare oltre"
+  "costruire|09|Costruire con l'IA"
+  "sul-tuo-pc|10|L'IA sul tuo PC e nei programmi"
+  "-|Per qualcuno in particolare"
+  "ragazzi|11|Ragazzi e scuola"
+  "insieme|12|Insieme, passo passo"
+  "-|Da consultare"
+  "strumenti|13|Gli strumenti"
+  "glossario|14|Glossario"
 )
 
 # $1 prefisso dei link ("" nella home, "../" nelle sezioni), $2 sezione corrente ("" nella home),
@@ -42,6 +47,7 @@ menu() {
   echo '          <ul class="sezioni-elenco">'
   for voce in "${SEZIONI[@]}"; do
     IFS='|' read -r c n nome <<< "$voce"
+    if [ "$c" = - ]; then echo "            <li class=\"gruppo\">$n</li>"; continue; fi
     if [ -f "$DOCS/$c/index.html" ]; then
       ac=""; href="${p}$c/index.html"
       if [ "$c" = "$cor" ]; then

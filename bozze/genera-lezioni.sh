@@ -69,6 +69,14 @@ case "$sez" in
     slugs=(promesse lavoro potere controllo notizie)
     etichette=("Promesse mantenute, e no" "Il lavoro che cambia" "Potere, guerra e regole" "«Ci sfuggirà di mano?»" "Leggere una notizia sull'IA")
     ;;
+  in-tasca)
+    NOME="L'IA in tasca"
+    slugs=(spiegare riordinare registrare in-giro)
+    etichette=("Fotografa e fatti spiegare" "Fotografa e riordina" "Registra, trascrivi, riassumi" "In giro e in casa")
+    # Schede rapide, non lezioni: ogni trucco è un paragrafo con il suo titolo nella barra laterale
+    PARAGRAFI_DAL_TESTO=1
+    PAROLA="Scheda"
+    ;;
   strumenti)
     NOME="Gli strumenti"
     slugs=(chat funzioni sul-pc)
@@ -77,7 +85,7 @@ case "$sez" in
     PARAGRAFI_DAL_TESTO=1
     PAROLA="Scheda"
     ;;
-  *) echo "uso: $0 al-lavoro|come-chiedere|cos-e-davvero|privacy|verificare|immagini|costruire|sul-tuo-pc|strumenti|ragazzi|insieme|mondo"; exit 1 ;;
+  *) echo "uso: $0 al-lavoro|in-tasca|come-chiedere|cos-e-davvero|privacy|verificare|immagini|costruire|sul-tuo-pc|strumenti|ragazzi|insieme|mondo"; exit 1 ;;
 esac
 
 RADICE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -85,7 +93,7 @@ SITO="$RADICE/docs/$sez"
 FR="$RADICE/bozze/$sez"
 # la sezione che viene dopo questa ("cartella|numero|nome"), letta dall'elenco SEZIONI di aggiorna-menu.sh
 PROSSIMA=$(sed -n '/^SEZIONI=(/,/^)/p' "$RADICE/bozze/aggiorna-menu.sh" | grep -o '"[^"]*"' | tr -d '"' |
-  grep -A1 "^$sez|" | sed -n 2p)
+  grep -v "^-|" | grep -A1 "^$sez|" | sed -n 2p)
 mkdir -p "$SITO"
 n=${#slugs[@]}
 

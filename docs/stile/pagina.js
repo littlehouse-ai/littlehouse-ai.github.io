@@ -343,7 +343,7 @@ document.querySelectorAll('.domanda').forEach(function (domanda) {
     ['prompt', 'prompt'],
     ['ricettario', 'ricettario'],
     ['rilevatore', 'rilevator[ei]'],
-    ['segnaposto', 'segnaposto', 0, ['al-lavoro', 'come-chiedere', 'cos-e-davvero', 'verificare', 'privacy', 'immagini', 'strumenti']], // nella 08 e nella 09 sono i cartellini a tavola
+    ['segnaposto', 'segnaposto', 0, ['al-lavoro', 'in-tasca', 'come-chiedere', 'cos-e-davvero', 'verificare', 'privacy', 'immagini', 'strumenti']], // in Costruire e in Sul tuo PC sono i cartellini a tavola
     ['seme', 'seme', 0, ['sul-tuo-pc', 'immagini']],
     ['script', 'script'],
     ['token', 'token'],

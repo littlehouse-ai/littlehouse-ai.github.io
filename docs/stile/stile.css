@@ -269,6 +269,7 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
 }
 .sezioni-elenco {
   position: absolute; right: 0; top: calc(100% + .45rem); z-index: 20; min-width: 18rem;
+  max-height: calc(100vh - 5.5rem); overflow-y: auto; overscroll-behavior: contain;
   list-style: none; margin: 0; padding: .4rem;
   background: var(--superficie); /* per i browser senza color-mix */
   background: color-mix(in srgb, var(--accento-chiaro) 55%, var(--superficie)); /* salvia leggero, diverso dalla pagina */
@@ -290,6 +291,12 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
 .sez-stato { margin-left: auto; padding-left: .8rem; font-size: .8rem; color: var(--tenue); }
 .sezioni-elenco .tutte { border-top: 1px solid var(--linea); margin-top: .3rem; padding-top: .3rem; }
 .menu .sezioni-elenco .tutte a { color: var(--accento-forte); font-weight: 650; }
+/* titoletti dei gruppi di sezioni (il percorso, per andare oltre…) */
+.sezioni-elenco .gruppo {
+  padding: .55rem .7rem .15rem; font-size: .74rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--tenue);
+}
+.sezioni-elenco .gruppo:not(:first-child) { border-top: 1px solid var(--linea); margin-top: .3rem; padding-top: .6rem; }
 
 .tondo {
   display: inline-grid; place-items: center; flex: none;
@@ -342,13 +349,15 @@ code { font-family: var(--mono); font-size: .92em; background: var(--carta-2); p
   .js .sezioni > summary { display: none; }
   .js .sezioni-elenco {
     position: static; min-width: 0; padding: 0; background: transparent; color: var(--barra-testo);
+    max-height: none; overflow: visible;
     border: 0; border-top: 1px solid var(--barra-linea); border-radius: 0; box-shadow: none; animation: none;
   }
   .js .menu .sezioni-elenco a, .js .sezioni-elenco .voce { padding: .6rem .9rem; font-size: 1.05rem; color: var(--barra-tenue); }
   .js .menu .sezioni-elenco a:hover, .js .menu .sezioni-elenco a[aria-current] { background: var(--barra-hover); color: var(--barra-testo); }
   .js .sez-num, .js .sezioni-elenco .arrivo .sez-num { color: var(--barra-accento); }
   .js .sezioni-elenco .arrivo .voce, .js .sez-stato { color: var(--barra-tenue); opacity: .7; }
-  .js .sezioni-elenco .tutte { border-top-color: var(--barra-linea); }
+  .js .sezioni-elenco .tutte, .js .sezioni-elenco .gruppo { border-top-color: var(--barra-linea); }
+  .js .sezioni-elenco .gruppo { color: var(--barra-accento); padding-left: .9rem; }
   .js .menu .sezioni-elenco .tutte a { color: var(--barra-testo); }
   .menu { flex-wrap: wrap; }
 }
@@ -480,12 +489,15 @@ main { max-width: var(--larghezza); margin: 0 auto; padding: 2.2rem 1.25rem 4rem
   transition: transform .3s var(--dolce), border-color .25s, background-color .35s var(--dolce);
 }
 a.scheda:hover { border-color: var(--accento); transform: translateY(-3px); color: var(--inchiostro); }
-a.scheda:hover h3 { color: var(--accento); }
+a.scheda:hover :is(h3, h4) { color: var(--accento); }
 .scheda .num { color: var(--accento); font-weight: 750; }
-.scheda h3 { margin: .2rem 0 .4rem; transition: color .2s; }
+.scheda :is(h3, h4) { font-size: 1.2rem; margin: .2rem 0 .4rem; transition: color .2s; }
 .scheda p { font-size: 1rem; color: var(--tenue); }
 .scheda.arrivo { box-shadow: none; background: transparent; border-style: dashed; }
-.scheda.arrivo h3, .scheda.arrivo .num { color: var(--tenue); }
+.scheda.arrivo :is(h3, h4), .scheda.arrivo .num { color: var(--tenue); }
+/* home: titoletti dei gruppi di sezioni */
+.gruppo-schede { margin: 2.2rem 0 .2rem; color: var(--accento-forte); }
+.gruppo-nota { margin: 0 0 .9rem; color: var(--tenue); }
 .stato {
   display: inline-block; font-size: .78rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase;
   border-radius: 999px; padding: .1rem .6rem; margin-bottom: .6rem;
@@ -937,3 +949,11 @@ details.soluzione .dentro { padding-bottom: .6rem; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .foglio { break-before: page; break-after: page; break-inside: avoid; font-size: 20pt; border-color: #000; background: #fff; }
 }
+
+/* L'IA in tasca: l'accortezza in fondo a ogni trucco */
+.accortezza {
+  margin: .9rem 0 0; padding: .6rem .95rem; font-size: .97rem;
+  background: var(--attenzione-sfondo); border-left: 4px solid var(--attenzione-bordo); border-radius: 0 8px 8px 0;
+}
+.accortezza > strong:first-child { color: var(--attenzione-bordo); }
+.uso .approfondisci { margin-top: .6rem; font-size: .95rem; color: var(--tenue); }
