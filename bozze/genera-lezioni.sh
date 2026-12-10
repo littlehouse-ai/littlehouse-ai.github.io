@@ -171,18 +171,18 @@ for j in "${!slugs[@]}"; do
       echo '              </ol>'
       echo '            </li>'
     else
-    cat <<'EOF'
-              <ol class="paragrafi">
-                <li><a href="#in-breve">In breve</a></li>
-                <li><a href="#esempio">Un esempio guidato</a></li>
-                <li><a href="#come-funziona">Perché funziona</a></li>
-                <li><a href="#varianti">Tre situazioni tipiche</a></li>
-                <li><a href="#esercizi">Esercizi per casa</a></li>
-                <li><a href="#attenzione">Attenzione</a></li>
-                <li><a href="#hai-capito">Hai capito se…</a></li>
-              </ol>
-            </li>
-EOF
+      # Lezioni: paragrafi fissi dello schema, ma con il titolo che il paragrafo ha nel frammento (il suo <h2>);
+      # se il frammento non lo ha, resta il nome fisso
+      echo '              <ol class="paragrafi">'
+      tail -n +6 "$f" | awk '
+        BEGIN { n = split("in-breve|In breve;esempio|Un esempio guidato;come-funziona|Perché funziona;varianti|Tre situazioni tipiche;esercizi|Esercizi per casa;attenzione|Attenzione;hai-capito|Hai capito se…", v, ";")
+          for (k = 1; k <= n; k++) { split(v[k], c, "|"); ids[k] = c[1]; tit[c[1]] = c[2] } }
+        /<section[^>]*id="/ { match($0, /id="[^"]+"/); id = substr($0, RSTART + 4, RLENGTH - 5); next }
+        id != "" && /<h2/ { t = $0; sub(/.*<h2[^>]*>/, "", t); sub(/<\/h2>.*/, "", t); gsub(/<[^>]*>/, "", t)
+          if ((id in tit) && t != "") tit[id] = t; id = "" }
+        END { for (k = 1; k <= n; k++) print "                <li><a href=\"#" ids[k] "\">" tit[ids[k]] "</a></li>" }'
+      echo '              </ol>'
+      echo '            </li>'
     fi
   else
     printf '            <li data-lezione="%s/%s"><a href="%s.html">%s</a></li>\n' "$sez" "${slugs[$j]}" "${slugs[$j]}" "${etichette[$j]}"
